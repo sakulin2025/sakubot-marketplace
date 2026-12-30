@@ -1,0 +1,90 @@
+{
+  "people_lookup": {
+    "returns": "返回值: array\n返回值[]: object\n返回值[].id: string；稳定 QQ 用户 ID\n返回值[].nickname: string（可省略）；账号昵称，仅显示不用来授权\n返回值[].aliases: array（可省略）；历史称呼列表\n返回值[].groups: object（可省略）；群号到群名片的映射"
+  },
+  "qq_send": {
+    "returns": "单段发送返回 OneBot 结果对象（通常含 message_id）；多分段发送返回 {parts, results, skipped}。",
+    "parameters": {
+      "target": "可选，owner、main、private:QQ号、group:群号；留空使用本轮来源。",
+      "text": "可选，要发送的文字正文。",
+      "reply_to": "可选，引用回复的消息 ID。",
+      "at": "可选，群聊要 @ 的 QQ 号数组，支持 \"all\"。",
+      "face_id": "可选，附带的 QQ 系统表情编号。",
+      "face_name": "可选，附带的 QQ 系统表情名称（自动解析为编号）。",
+      "group_id": "可选，向非好友群成员发起临时私聊时填写来源群号。",
+      "segments": "可选，OneBot 消息段数组（最多 30 段）。"
+    },
+    "notes": "支持自动分段、会话锁与幂等投递；发送结果未知时不自动重试。"
+  },
+  "qq_send_voice": {
+    "returns": "返回 {target, voice_id, result}。target 是实际 QQ 目标，voice_id 是实际使用的框架音色条目 ID；result 沿用 qq_send 的 OneBot 发送结果。",
+    "parameters": {
+      "text": "必填，要朗读并发送的正文，1–4000 字符。",
+      "voice_id": "可选，由 speech_voices 查询的框架音色条目 ID；省略直接使用当前主音色。",
+      "target": "可选，与 qq_send 完全相同：owner、main、private:QQ号、group:群号；省略使用本轮来源。"
+    },
+    "behavior": "先确定并校验目标，再调用系统 TTS 并以 QQ record 语音段发送；正文只作为已发送内容记录，不另发文字。沿用 qq_send 的投递记录、会话锁和重复最终文本抑制。发送结果未知时不自动重试。",
+    "example": {
+      "text": "晚上好，今天也辛苦了。",
+      "target": "owner"
+    }
+  },
+  "qq_send_forward": {
+    "returns": "返回 OneBot 合并转发发送结果对象（通常含 message_id，SnowLuma 另含 res_id / forward_id）。",
+    "parameters": {
+      "target": "可选，owner、main、private:QQ号、group:群号；留空使用本轮来源。",
+      "nodes": "必填，1–50 个节点；每项可提供已有消息 id，或自定义 text/segments（可选 user_id、nickname，默认机器人自身）。"
+    },
+    "notes": "自动路由至 send_group_forward_msg 或 send_private_forward_msg，并记录幂等投递。"
+  },
+  "qq_forward_get": {
+    "returns": "返回 {res_id, count, total_nodes, truncated, messages}；messages[] 含 sender_id、sender_name、time、text、可选 verified_components 与嵌套 nested。",
+    "parameters": {
+      "res_id": "必填，入站合并转发消息提供的资源 ID。",
+      "max_depth": "可选，最大嵌套展开深度，1–5，默认 3。",
+      "max_nodes": "可选，最大节点总数，1–100，默认 40。",
+      "max_chars": "可选，最大返回字符预算，500–30000，默认 12000。"
+    },
+    "notes": "循环引用自动阻断并标注；节点正文统一经过 QQ 组件语义化处理。"
+  },
+  "qq_face_lookup": {
+    "returns": "返回 {total, offset, limit, has_more, items}；items[] 含 id、name、category(normal/super/random/chain)、is_super、hidden。",
+    "parameters": {
+      "query": "可选，表情名称或编号关键词，留空列出目录。",
+      "category": "可选，all/normal/super/random/chain，默认 all。",
+      "offset": "可选，分页偏移，默认 0。",
+      "limit": "可选，每页条数 1–100，默认 30。"
+    }
+  },
+  "qq_read": {
+    "returns": "返回对应只读 OneBot 动作的 data（对象/数组/标量，随具体 action 与协议端版本变化）。get_msg、get_group_msg_history 与 get_friend_msg_history 统一返回已语义化的消息结构。",
+    "notes": "覆盖状态、好友、群资料/成员/精华/公告、历史消息、群/私聊文件、媒体/OCR 与群申请查询；已自动处理 NapCat/SnowLuma 参数差异并屏蔽凭据泄露类接口。"
+  },
+  "qq_action": {
+    "returns": "返回对应 OneBot 动作的 data。写操作写入 deliveries 审计记录，结果未知时不自动重放。",
+    "notes": "自动适配 NapCat/SnowLuma 参数（如 move_group_file 目录字段、set_msg_emoji_like 规范化）；拒绝禁用动作与危险系统动作；发普通消息请用 qq_send，发合并转发请用 qq_send_forward。"
+  },
+  "qq_recent": {
+    "returns": "返回值: array；每项含 id、uid、at、sent_at、session_id、message_id、sender_id、sender_name、sender_role、text、mentions、parts、reply_to、is_owner、verified_components、is_notice、recalled 等。",
+    "parameters": {
+      "target": "可选，owner、main、private:QQ号 或 group:群号。",
+      "limit": "可选，1–100，默认 30。",
+      "before": "可选，上一页最早条目的本地 id，用于向前翻页。"
+    }
+  },
+  "qq_notices": {
+    "returns": "返回 {items, next_before}；items[] 含 id、at、data（含 post_type、kind、session_id、user_id、group_id、description、details，申请另含审批用 flag）。",
+    "parameters": {
+      "before": "可选，上一页 next_before 游标。",
+      "limit": "可选，1–100，默认 30。",
+      "kind": "可选，按 notice、request 或具体事件标识筛选。"
+    }
+  },
+  "qq_api": {
+    "returns": "返回 {backend, docs, compatibility, categories, read_actions, disabled_actions, total, actions}，或传入 action 时返回 {backend, docs, compatibility, entry}，包含参数说明及协议端差异提示。",
+    "parameters": {
+      "category": "可选，all/status/account/friend/group/message/media/file/request，默认 all。",
+      "action": "可选，精准查询单个动作的参数与协议端限制。"
+    }
+  }
+}

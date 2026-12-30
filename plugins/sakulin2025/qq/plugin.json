@@ -1,0 +1,12 @@
+{
+  "name": "qq",
+  "label": "QQ",
+  "icon": "connection",
+  "version": "1.0.0",
+  "category": "messaging",
+  "homepage": "https://github.com/sakulin2025/sbp-qq",
+  "summary": "通过 OneBot 接入 QQ 消息。",
+  "web": {
+    "build": "sdk"
+  }
+}
