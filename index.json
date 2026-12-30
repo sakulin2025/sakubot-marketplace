@@ -7,7 +7,7 @@
     "homepage": "https://github.com/sakulin2025/sakubot-marketplace",
     "submit_pr_url": "https://github.com/sakulin2025/sakubot-marketplace/new/main/plugins"
   },
-  "generated_at": "2026-12-30T08:19:44Z",
+  "generated_at": "2026-12-30T09:42:28Z",
   "plugins": [
     {
       "id": "alist_manage",
@@ -31,12 +31,14 @@
       "icon": "folder",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "1.0.1",
       "requires_sakubot": "",
-      "page_mode": "none",
-      "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "page_mode": "source",
+      "dependencies": [
+        "requests<3,>=2.31"
+      ],
+      "latest_commit": "06b6a28cb5877cee09e7915540cb4fdac8c82642",
+      "updated_at": "2026-12-26T17:15:23+08:00",
       "stars": 0
     },
     {
@@ -61,12 +63,12 @@
       "icon": "activity",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "2.0.0",
       "requires_sakubot": "",
       "page_mode": "none",
       "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "latest_commit": "b3b62588f4272a81e307cd1cf4b6d01d08b512ef",
+      "updated_at": "2026-12-26T17:15:14+08:00",
       "stars": 0
     },
     {
@@ -91,12 +93,14 @@
       "icon": "power",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "1.1.0",
       "requires_sakubot": "",
-      "page_mode": "none",
-      "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "page_mode": "source",
+      "dependencies": [
+        "requests<3,>=2.31"
+      ],
+      "latest_commit": "4cdf4c7cfb758c003a9096a36bb7d809732e6cdb",
+      "updated_at": "2026-12-26T17:15:32+08:00",
       "stars": 0
     },
     {
@@ -121,12 +125,12 @@
       "icon": "chat",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "2.0.2",
       "requires_sakubot": "",
-      "page_mode": "none",
+      "page_mode": "source",
       "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "latest_commit": "9bde0658b8178824d270edcc8483af6027226d51",
+      "updated_at": "2026-12-26T17:14:46+08:00",
       "stars": 0
     },
     {
@@ -152,12 +156,12 @@
       "icon": "play",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "1.2.0",
       "requires_sakubot": "",
-      "page_mode": "none",
+      "page_mode": "source",
       "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "latest_commit": "2e843d57f64ba4129fc650ddbe7348fa65249b76",
+      "updated_at": "2026-12-26T17:44:13+08:00",
       "stars": 0
     },
     {
@@ -182,12 +186,14 @@
       "icon": "monitor",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "1.0.1",
       "requires_sakubot": "",
-      "page_mode": "none",
-      "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "page_mode": "source",
+      "dependencies": [
+        "mcstatus<15,>=14.2"
+      ],
+      "latest_commit": "aa0b0f9ce9d1661479ae2a52705ab4587fbae782",
+      "updated_at": "2026-12-26T17:15:41+08:00",
       "stars": 0
     },
     {
@@ -215,10 +221,10 @@
       "verified": true,
       "version": "",
       "requires_sakubot": "",
-      "page_mode": "none",
+      "page_mode": "source",
       "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "latest_commit": "cdd422e5d9d34e046a1d4d3c0d8b380ae0411a21",
+      "updated_at": "2026-12-29T16:32:57+08:00",
       "stars": 0
     },
     {
@@ -242,12 +248,14 @@
       "icon": "sun",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "1.0.0",
       "requires_sakubot": "",
       "page_mode": "none",
-      "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "dependencies": [
+        "aiohttp<4,>=3.9"
+      ],
+      "latest_commit": "6c9a668b0b98af3f5fbde6c8d59e5ce5c9ed7be0",
+      "updated_at": "2026-12-26T17:15:05+08:00",
       "stars": 0
     },
     {
@@ -273,12 +281,15 @@
       "icon": "code",
       "license": "MPL-2.0",
       "verified": true,
-      "version": "",
+      "version": "1.3.0",
       "requires_sakubot": "",
-      "page_mode": "none",
-      "dependencies": [],
-      "latest_commit": "",
-      "updated_at": "",
+      "page_mode": "source",
+      "dependencies": [
+        "asyncssh<3,>=2.24.0",
+        "httpx2[socks]<3,>=2.17"
+      ],
+      "latest_commit": "8152ff99e86b70d2591ad8b581ca7d9940af5f8f",
+      "updated_at": "2026-12-26T17:14:55+08:00",
       "stars": 0
     }
   ]
