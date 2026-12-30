@@ -34,3 +34,7 @@ python3 scripts/validate_submission.py --all --skip-remote
 python3 scripts/validate_submission.py --files plugins/minecraft_status.json
 python3 scripts/build_index.py --offline --check
 ```
+
+## 许可证
+
+本项目采用 [MIT](LICENSE) 许可证。
