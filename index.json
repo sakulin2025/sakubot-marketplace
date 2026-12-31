@@ -8,6 +8,40 @@
   },
   "plugins": [
     {
+      "name": "SakuBot 市场发布助手",
+      "summary": "让主 Agent 预检插件源码、创建或更新 GitHub PR，查询审核和构建进度。",
+      "author": {
+        "name": "市场维护者",
+        "github": "",
+        "url": ""
+      },
+      "homepage": "https://github.com/sakulin2025/sakubot-marketplace",
+      "category": "",
+      "tags": [
+        "开发",
+        "投稿",
+        "github"
+      ],
+      "icon": "plugins",
+      "license": "",
+      "version": "1.0.0",
+      "requires_sakubot": ">=1.3.0",
+      "page_mode": "none",
+      "web": {
+        "build": "none"
+      },
+      "dependencies": [],
+      "id": "sbp_devtool",
+      "publisher": "root",
+      "package_id": "sbp_devtool@root",
+      "source_hash": "7811a61ac5bccfb96f28226fba159eb8f7e7958cd1f5a5a2f8aabba49b3a206b",
+      "revision": 1,
+      "artifact": {
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/root.sbp_devtool-v1.0.0-r1/root.sbp_devtool-v1.0.0-r1.zip",
+        "sha256": "a347ee3d5b4773c60597b3bf09d4480d926d78f1cec7f7e4719a999478398c4e"
+      }
+    },
+    {
       "name": "AList",
       "summary": "浏览 AList 目录，查询文件信息和下载地址。",
       "author": {
