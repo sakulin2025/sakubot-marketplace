@@ -28,3 +28,9 @@ PR 使用基准分支的校验器和 SDK 配置，检查提交者、源码、依
 维护者修改 `scripts/sdk.json` 中的 commit 和 version 切换 SDK。同一 SDK 下需要更新构建工具链时提高 generation。两者都会让源码未变的 sdk 插件获得新修订，其他模式沿用原包。手动全量重建不会凭空增加修订，相同版本和修订必须得到相同 SHA-256。不要通过替换旧 Release 修复问题。
 
 静态校验不能替代人工审核。合并前检查依赖、外部请求、文件访问、权限变化、预构建资源来源和再分发许可。删除目录只下架插件，保留历史 Release。
+
+## 市场发布助手
+
+可选安装 `sbp_devtool@root`，在插件设置填写 GitHub 令牌并启用。让主 Agent 从独立 Git 仓库预检插件，确认预览后创建或更新 PR，按编号查看审核和 CI。仓库管理员使用 `market_owned=true` 维护本市场插件。详见[投稿指南](CONTRIBUTING.md)。
+
+发布助手内置静态校验器。更新 `scripts/validate_submission.py` 时同步更新 `plugins/root/sbp_devtool/validator.py`，按投稿规则递增助手版本。可在已安装 SakuBot 的环境执行 `PYTHONPATH=plugins/root python -m unittest discover -s tests` 进行离线验证。
