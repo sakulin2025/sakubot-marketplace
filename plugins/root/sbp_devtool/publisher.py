@@ -69,7 +69,7 @@ def prepare(work, path, identity, market_owned):
     return {**identity, 'market': MARKET, 'target': target, 'branch': branch, 'base': base,
             'commit': commit, 'tree': tree, 'package_id': name + '@' + owner, 'directory': relative,
             'previous': previous, 'version': meta['version'], 'dependencies': meta['dependencies'],
-            'page_mode': meta['page_mode'], 'changes': changes}
+            'page_mode': meta['page_mode'], 'has_custom_icon': bool(meta.get('icon_data')), 'changes': changes}
 
 
 def commit_tree(repo, plan, head):

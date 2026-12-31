@@ -94,3 +94,45 @@ class Submission(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result, await plugin.submit(revision['preview_id'], True))
             self.assertEqual(local(remote, 'show', result['branch'] + ':' + preview['directory'] + '/README.md'), 'updated')
             self.assertEqual(git(upstream, 'rev-parse', 'main'), base)
+
+    async def test_custom_icon_preview_and_svg_rejection(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        upstream, source = root / 'market-main', root / 'source'
+        upstream.mkdir()
+        source.mkdir()
+        (source / '__init__.py').write_text('from sakubot.plugin import Plugin\nclass Extension(Plugin):\n    name = "demo_icon"\n', encoding='utf-8', newline='\n')
+        (source / 'plugin.json').write_text('{"name":"demo_icon","label":"Demo","version":"1.0.0","icon":"chat"}\n', encoding='utf-8', newline='\n')
+        (source / 'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>\n', encoding='utf-8', newline='\n')
+        for path in (upstream, source):
+            local(path, 'init', '-b', 'main')
+            local(path, 'add', '.')
+            local(path, 'commit', '--allow-empty', '-m', 'init')
+
+        def transport(repo, *args):
+            if args[0] == 'clone':
+                return local(repo, 'clone', upstream, args[-1])
+            return git(repo, *args)
+
+        store = Store(root)
+        self.addCleanup(store.db.close)
+        plugin = Extension(SimpleNamespace(store=store, config=SimpleNamespace(root=root)))
+        plugin.skill_function = lambda *a, **kw: None
+        plugin.setup()
+        api = AsyncMock()
+        plugin.client = lambda: api
+        api.identity.return_value = dict(login='alice', account_id=7, direct=False, admin=False)
+        api.find.return_value = None
+        api.request.return_value = None
+
+        with patch.object(publisher, 'git', transport):
+            preview = await plugin.prepare(str(source), False)
+            self.assertTrue(preview['has_custom_icon'])
+            self.assertIn('A\tplugins/alice/demo_icon/icon.svg', preview['changes'])
+
+            (source / 'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>\n', encoding='utf-8', newline='\n')
+            local(source, 'add', '.')
+            local(source, 'commit', '-m', 'unsafe svg')
+            with self.assertRaises(ValueError):
+                await plugin.prepare(str(source), False)
