@@ -342,6 +342,46 @@
         "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.ssh_devices-v1.3.0-r1/sakulin2025.ssh_devices-v1.3.0-r1.zip",
         "sha256": "ee024c68283fa8f2f1af1b390a13200118a83daade8ef1e3da303e2583974c9f"
       }
+    },
+    {
+      "name": "关键词回复",
+      "summary": "QQ 关键词自动回复插件：支持可选群聊/私聊与发言人范围、AI 结合语境择优、随机/轮播、直接贴图表情包以及上传音频转 QQ 语音。",
+      "author": {
+        "name": "ximing123dw",
+        "github": "ximing123dw",
+        "url": "https://github.com/ximing123dw"
+      },
+      "homepage": "https://github.com/sakulin2025/sakubot-marketplace/tree/main/plugins/ximing123dw/keyword_reply",
+      "category": "messaging",
+      "tags": [
+        "qq",
+        "关键词",
+        "自动回复",
+        "表情包",
+        "语音",
+        "ai"
+      ],
+      "icon": "chat",
+      "license": "MIT",
+      "version": "1.0.0",
+      "requires_sakubot": ">=1.0.0",
+      "page_mode": "sdk",
+      "web": {
+        "build": "sdk",
+        "sdk_version": "1.2.0",
+        "sdk_commit": "c63f3ca28980287100bf8c30ac865e0a37e173f7",
+        "generation": 1
+      },
+      "dependencies": [],
+      "id": "keyword_reply",
+      "publisher": "ximing123dw",
+      "package_id": "keyword_reply@ximing123dw",
+      "source_hash": "01ba819a4b11b4ef32c9438bece92d5119b93ed6e5d9b568645fb9cadf52eb6d",
+      "revision": 1,
+      "artifact": {
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/ximing123dw.keyword_reply-v1.0.0-r1/ximing123dw.keyword_reply-v1.0.0-r1.zip",
+        "sha256": "d838aca43e2b01e6b41007000adc57f31e7f4c5af645c442043283d25a32fbfa"
+      }
     }
   ]
 }
