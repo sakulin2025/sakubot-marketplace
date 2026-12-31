@@ -1,0 +1,21 @@
+{
+  "name": "keyword_reply",
+  "label": "关键词回复",
+  "version": "1.0.0",
+  "summary": "QQ 关键词自动回复插件：支持可选群聊/私聊与发言人范围、AI 结合语境择优、随机/轮播、直接贴图表情包以及上传音频转 QQ 语音。",
+  "category": "messaging",
+  "icon": "chat",
+  "tags": ["qq", "关键词", "自动回复", "表情包", "语音", "ai"],
+  "license": "MIT",
+  "author": {
+    "name": "ximing123dw",
+    "github": "ximing123dw",
+    "url": "https://github.com/ximing123dw"
+  },
+  "requires": {
+    "sakubot": ">=1.0.0"
+  },
+  "web": {
+    "build": "sdk"
+  }
+}

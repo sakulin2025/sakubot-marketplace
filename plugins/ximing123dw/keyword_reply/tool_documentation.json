@@ -1,0 +1,11 @@
+{
+  "keyword_rule_list": {
+    "returns": "对象：{global_enabled, count, rules:[{id, name, enabled, keywords, match_mode, target_mode, targets, selection_mode, reply_count}]}"
+  },
+  "keyword_rule_toggle": {
+    "returns": "对象：{id, name, enabled}"
+  },
+  "keyword_rule_test": {
+    "returns": "对象：{matched, session_id, matches:[{rule_id, rule_name, matched_keyword, selection_mode, reason, reply_id, reply_text, face_id, face_name, reply_to_message, at_sender, cooldown_remaining, probability}]}"
+  }
+}

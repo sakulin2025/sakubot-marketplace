@@ -1,0 +1,14 @@
+{
+  "keyword_rule_list": {
+    "description": "列出已配置的 QQ 关键词自动回复规则摘要",
+    "returns": "{global_enabled: bool, count: int, rules: [{id, name, enabled, keywords, match_mode, target_mode, targets, selection_mode, reply_count}]}"
+  },
+  "keyword_rule_toggle": {
+    "description": "启用或停用指定 ID 的关键词回复规则",
+    "returns": "{id: str, name: str, enabled: bool}"
+  },
+  "keyword_rule_test": {
+    "description": "模拟测试消息命中的规则与选中回复（不实际发送）",
+    "returns": "{matched: bool, session_id: str, matches: [{rule_id, rule_name, matched_keyword, selection_mode, reason, reply_text, face_id, face_name}]}"
+  }
+}
