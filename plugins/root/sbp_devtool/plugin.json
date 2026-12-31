@@ -1,0 +1,13 @@
+{
+  "name": "sbp_devtool",
+  "label": "SakuBot 市场发布助手",
+  "version": "1.0.0",
+  "summary": "让主 Agent 预检插件源码、创建或更新 GitHub PR，查询审核和构建进度。",
+  "homepage": "https://github.com/sakulin2025/sakubot-marketplace",
+  "tags": ["开发", "投稿", "GitHub"],
+  "requires": {"sakubot": ">=1.3.0"},
+  "web": {"build": "none"},
+  "settings": {"fields": [
+    {"key": "token", "type": "secret", "label": "GitHub 发布令牌", "required": true}
+  ]}
+}
