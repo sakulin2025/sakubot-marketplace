@@ -21,21 +21,21 @@ class MainSources:
 
     def reject_reply_conflicts(self, settings):
         targets = {item.type + ':' + item.number for item in settings.main_sessions}
-        data = self.runtime.store.kv_get(self.id + ':external_reply', {})
+        data = self.state.get('external_reply', {})
         conflicts = [row['session_id'] for row in data.get('sessions', []) if self.normalized_session(row.get('session_id', '')) in targets]
         if conflicts:
             raise ValueError('会话已配置外部消息回应，请先移除对应外部绑定：' + '、'.join(conflicts))
 
     def migrate_reply_conflicts(self):
-        data = self.runtime.store.kv_get(self.id + ':external_reply', {})
+        data = self.state.get('external_reply', {})
         conflicts = [row for row in data.get('sessions', []) if self.normalized_session(row.get('session_id', '')) in self.main_targets()]
         if not conflicts:
             return
-        archived = self.runtime.store.kv_get(self.id + ':external_reply:main_source_conflicts', [])
+        archived = self.state.get('external_reply:main_source_conflicts', [])
         archived.extend({'at': time.time(), 'binding': row} for row in conflicts)
-        self.runtime.store.kv_set(self.id + ':external_reply:main_source_conflicts', archived)
+        self.state.set('external_reply:main_source_conflicts', archived)
         data['sessions'] = [row for row in data.get('sessions', []) if row not in conflicts]
-        self.runtime.store.kv_set(self.id + ':external_reply', data)
+        self.state.set('external_reply', data)
         self.runtime.store.log('info', self.id, 'main_sources.external_conflicts.removed', data={'count': len(conflicts)})
 
     def sync_main_sources(self):
@@ -54,7 +54,7 @@ class MainSources:
         target = 'private:' + self.settings.owner_id
         if target not in targets:
             return
-        old, new = self.id + '.owner', self.id + '.' + self.source_identifier(target)
+        old, new = self.event_source('owner'), self.event_source(self.source_identifier(target))
         self.runtime.conversation.migrate_source(old, new)
         settings = self.runtime.config.settings
         if old in settings.conversation.targets:
@@ -73,11 +73,11 @@ class MainSources:
                 metadata = json.loads(metadata)
             source = metadata.get('conversation_source', '')
             for target in self.declared_main_targets:
-                if source == self.id + '.' + self.source_identifier(target):
+                if source == self.event_source(self.source_identifier(target)):
                     return target
         current = self.runtime.store.kv_get('conversation.current', '')
         for target in self.declared_main_targets:
-            if current == self.id + '.' + self.source_identifier(target):
+            if current == self.event_source(self.source_identifier(target)):
                 return target
         if len(self.declared_main_targets) == 1:
             return next(iter(self.declared_main_targets))
@@ -90,8 +90,4 @@ class MainSources:
         return {'message': record, 'source_label': 'QQ',
             'sender': {'id': record['sender_id'], 'name': record['sender_name'], 'nickname': nickname},
             'channel': {'id': session, 'name': channel_name},
-            'message_tail': conversation_tail(
-                record,
-                expose_message_id=self.settings.expose_message_id,
-                spoof_protection=self.settings.component_spoof_protection,
-            )}
+            'message_tail': conversation_tail(record)}
