@@ -3,5 +3,6 @@
   "name": "qq",
   "label": "QQ",
   "icon": "connection",
-  "version": "1.1.0"
+  "version": "1.1.1",
+  "summary": "连接到你的 NapCat 或 SlowLuma 实例，提供会话源并让你的 Agent 运营你提供给 TA 的聊天工具"
 }
