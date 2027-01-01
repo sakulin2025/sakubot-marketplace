@@ -38,7 +38,7 @@ class Reactions:
                 'create_at':1793999000000,'update_at':1793999000000,'file_ids':[]}}]}
         for action,title in [('added','用户回应Bot消息'),('removed','用户撤回对Bot的回应')]:
             self.trigger_source('reaction_'+action+'.*',title,params,event,
-                id_description='reaction_'+action+'.<channel_id>；例如mattermost.reaction_'+action+'.频道ID；*匹配各频道。',
+                id_description='reaction_'+action+'.<channel_id>；例如{{plugin_id}}.reaction_'+action+'.频道ID；*匹配各频道。',
                 match=lambda data,filters:all(not filters.get(key) or filters[key]==data.get(key) for key in ('user_id','emoji_name')))
 
     async def process_reaction(self,event):
@@ -56,14 +56,14 @@ class Reactions:
             if not isinstance(emoji,str) or not 1<=len(emoji)<=256:return
             channel_hint=reaction.get('channel_id') or (event.get('broadcast') or {}).get('channel_id')
             bindings=self.runtime.scripts.trigger_consumers()
-            if channel_hint and not any(row.get('enabled') and row.get('eligible') and fnmatchcase(self.id+'.'+kind+'.'+channel_hint,row['source']) for row in bindings):
+            if channel_hint and not any(row.get('enabled') and row.get('eligible') and fnmatchcase(self.event_source(kind+'.'+channel_hint),row['source']) for row in bindings):
                 return
             post=await self.request_json('GET','api/v4/posts/'+post_id,truncate=False)
             if not isinstance(post,dict) or post.get('id')!=post_id or post.get('user_id')!=self.bot_id or post.get('delete_at'):
                 return
             channel=identifier(post.get('channel_id',''),'频道ID')
             if channel_hint and channel_hint!=channel:return
-            actual=self.id+'.'+kind+'.'+channel
+            actual=self.event_source(kind+'.'+channel)
             if not any(row.get('enabled') and row.get('eligible') and fnmatchcase(actual,row['source']) for row in bindings):return
             account=self.config['base_url'].rstrip('/')+'\n'+self.bot_id
             key=hashlib.sha256(json.dumps([account,channel,post_id,user,emoji],ensure_ascii=False).encode()).hexdigest()

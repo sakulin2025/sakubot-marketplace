@@ -295,7 +295,7 @@
   },
   "mattermost_webhook": {
     "parameters": "action=create/list/get/update/delete；id为管理ID。create必填name；enabled默认true；methods默认[POST]，支持GET/POST/PUT/PATCH/DELETE；expires_in默认0永久，正数为有效秒数；response为固定JSON默认Mattermost已接收提示。 response_mode=immediate/wait，默认immediate；wait通过api_respond返回，timeout默认10秒，范围(0,300]；require_auth默认false，开启后另须Authorization: Bearer 管理令牌。",
-    "returns": "create/update/get返回{id,name,enabled,methods,expires_at,response,created_at,updated_at,url,source,request_count}；get额外requests最近20次请求，每项request_id/status/payload，已登记可有executions；list返回{items:[入口]}；delete返回{deleted:id}。时间均Unix秒，expires_at=0表示永久。URL有凭据，source为mattermost@sakulin2025.webhook.<id>。",
+    "returns": "create/update/get返回{id,name,enabled,methods,expires_at,response,created_at,updated_at,url,source,request_count}；get额外requests最近20次请求，每项request_id/status/payload，已登记可有executions；list返回{items:[入口]}；delete返回{deleted:id}。时间均Unix秒，expires_at=0表示永久。URL有凭据，source为{{plugin_id}}.webhook.<id>。",
     "reference": "skills/mattermost/references/webhooks.md",
     "semantics": "只接收和登记事件，不限制按钮或JSON字段，不自动切换来源或赋予主人身份。脚本或wake异步执行，固定HTTP响应不代表业务成功。",
     "framework": "插件自管理配置与URL凭据，逐项声明到框架API列表只读展示；新请求由runtime.apis持久接收和投递。新事件补充endpoint_id/response_mode/response_deadline；请求状态增加accepted/delivered/responded/timed_out/interrupted/rejected。已有URL、source、绑定、旧请求记录与幂等凭据保留。"
@@ -303,7 +303,7 @@
   "mattermost_channels": {
     "parameters": "action=list/save/delete；save/delete须channel_id（实际26位频道ID）；save须mode=event或main。",
     "returns": "list返回{items:[{id:string,mode:string,name:string,editable:boolean}]}；save/delete返回{channel_id:string,mode:string|null,saved:true}。",
-    "semantics": "manual手动主会话源只读，不能新增、修改或删除；event新消息只产生mattermost@sakulin2025.channel_message.<频道ID>，main声明主会话源。修改即时生效；按服务器实际成员权限核对。",
+    "semantics": "manual手动主会话源只读，不能新增、修改或删除；event新消息只产生{{plugin_id}}.channel_message.<频道ID>，main声明主会话源。修改即时生效；按服务器实际成员权限核对。",
     "reference": "skills/mattermost/SKILL.md 生效频道类型"
   }
 }

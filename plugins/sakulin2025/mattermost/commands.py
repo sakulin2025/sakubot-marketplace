@@ -69,7 +69,8 @@ class Commands:
     @property
     def callback_url(self):
         from .config import Settings
-        return Settings.callback_url(self.plugin.config.get('slash_base_url', ''), self.plugin.id)
+        base = Settings.validate_slash_base(self.plugin.config.get('slash_base_url', ''))
+        return base.rstrip('/') + self.plugin.hook_path('slash') if base else ''
 
     def records(self):
         return self.plugin.state.get('slash_commands', {})
@@ -156,7 +157,7 @@ class Commands:
         self.plugin.runtime.scripts.delete('binding', self.binding_id(row), confirm=True)
 
     def current_binding(self, row):
-        source = self.plugin.id + '.slash.' + row['trigger']
+        source = self.plugin.event_source('slash.' + row['trigger'])
         return next((item for item in self.plugin.runtime.scripts.bindings()
                      if item['id'] == self.binding_id(row) and item['source'] == source), None)
 
@@ -182,7 +183,7 @@ class Commands:
         if desired is not None:
             desired.setdefault('id', self.binding_id(row))
             desired['name'] = '/' + row['trigger']
-            desired['source'] = self.plugin.id + '.slash.' + row['trigger']
+            desired['source'] = self.plugin.event_source('slash.' + row['trigger'])
             desired['source_params'] = {key: row[key] for key in ('team_id', 'user_id', 'channel_id') if row.get(key)}
         # Journal the action snapshot before remote changes; repair never rebuilds a stale script reference.
         if desired is not None:

@@ -45,7 +45,7 @@ class ChannelManagement:
             'examples':[{'channel_id':'example_channel','channel_name':'讨论','post_id':'example_post','root_id':'',
                 'user_id':'example_user','username':'alice','message':'你好','message_truncated':False,'file_ids':[],
                 'create_at':1794700000000,'received_at':'2026-11-15T10:00:00+00:00'}]},
-            id_description='mattermost@sakulin2025.channel_message.<频道ID>；仅event类型频道产生；可绑定mattermost.channel_message.*。')
+            id_description='{{plugin_id}}.channel_message.<频道ID>；仅event类型频道产生；可绑定{{plugin_id}}.channel_message.*。')
 
     async def manage_channel(self,inv,args):
         action=args['action']

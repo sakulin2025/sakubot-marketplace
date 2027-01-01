@@ -30,10 +30,12 @@ class Webhooks:
     def public(self,row,requests=False):
         base=Settings.validate_slash_base(self.plugin.config.get('slash_base_url',''))
         data={key:row[key] for key in ('id','name','enabled','methods','expires_at','response','created_at','updated_at')}
-        data.update(source=self.plugin.id+'.webhook.'+row['id'],url=base+'hooks/'+self.plugin.id+'/custom/'+row['token'] if base else '',
+        data.update(source=self.plugin.event_source('webhook.'+row['id']),
+                    url=base.rstrip('/')+self.plugin.hook_path('custom/'+row['token']) if base else '',
                     request_count=row.get('request_count',0))
-        current=self.plugin.runtime.apis.requests.history(self.plugin.id+':custom-'+row['id'])
-        data['request_count']+=self.plugin.runtime.store.kv_get('api:count:'+self.plugin.id+':custom-'+row['id'],0)
+        endpoint=self.plugin.resource_id('custom-'+row['id'])
+        current=self.plugin.runtime.apis.requests.history(endpoint)
+        data['request_count']+=self.plugin.runtime.store.kv_get('api:count:'+endpoint,0)
         data.update(response_mode=row.get('response_mode','immediate'),timeout=row.get('timeout',10),require_auth=self.require_auth(row))
         if requests:data['requests']=([{**entry,'request_id':entry['id']} for entry in current]+row.get('requests',[]))[:20]
         return data
@@ -42,7 +44,7 @@ class Webhooks:
         p=self.plugin
         self.sync()
         p.skill_handler('mattermost_webhook',
-            '创建并管理通用HTTP回调：create/list/get/update/delete。返回持久URL和mattermost@sakulin2025.webhook.<id>事件，可用script_binding绑定脚本或wake。'
+            '创建并管理通用HTTP回调：create/list/get/update/delete。返回持久URL和{{plugin_id}}.webhook.<id>事件，可用script_binding绑定脚本或wake。'
             '不要求按钮登记，不检查Bot消息，JSON/表单/文本均可接收。默认永久有效、启用、POST、立即返回固定JSON；response_mode=wait通过api_respond返回业务结果。'
             'URL含访问凭据，只交给需要回调的服务。基础地址复用斜杠命令页配置，不要求启用Slash。get可看最近20次请求及投递状态。',
             {'type':'object','properties':{
@@ -75,7 +77,7 @@ class Webhooks:
                 'content_type':'application/json','query':{},'headers':{'content-type':'application/json'},
                 'body':{'user_id':'example_user','context':{'action':'collect','image_id':'example_image'}},
                 'received_at':'2026-11-08T10:00:00+00:00','identity_verified':False}]},
-            id_description='mattermost@sakulin2025.webhook.<入口ID>；用mattermost_webhook创建并获取实际source，可使用mattermost.webhook.*通配。')
+            id_description='{{plugin_id}}.webhook.<入口ID>；用mattermost_webhook创建并获取实际source，可使用{{plugin_id}}.webhook.*通配。')
 
     async def manage(self,inv,args):
         action=args['action']
@@ -127,13 +129,13 @@ class Webhooks:
                 return None
             entries.append({'id':'custom-'+identifier,'name':row['name'],'path':'custom/'+row['token'],
                 'description':'Mattermost 自管理 HTTP 回调；URL凭据不证明payload中的用户身份。',
-                'mode':'event','source':self.plugin.id+'.webhook.'+identifier,'methods':row['methods'],
+                'mode':'event','source':'webhook.'+identifier,'methods':row['methods'],
                 'event_fields':{'webhook_id':identifier},
                 'enabled':row['enabled'],'expires_at':row['expires_at'],
                 'require_auth':self.require_auth(row),
                 'response_mode':row.get('response_mode','immediate'),'response':row['response'],
                 'response_status':200,'timeout':row.get('timeout',10),
-                'aliases':['/hooks/'+self.plugin.id+'/custom/'+row['token']], 'legacy_receipt':legacy_receipt})
+                'aliases':[self.plugin.hook_path('custom/'+row['token'])], 'legacy_receipt':legacy_receipt})
         self.plugin.manage_apis(entries)
 
     async def run(self):

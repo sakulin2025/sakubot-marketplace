@@ -10,7 +10,7 @@ const dirty = computed(() => !!savedSettings.value && savedSettings.value !== JS
 const callbackHost = computed(() => {
   try { return new URL(settings.base_url).hostname } catch { return 'sakubot' }
 })
-const callbackUrl = computed(() => settings.base_url.trim() ? settings.base_url.trim().replace(/\/+$/, '') + '/hooks/' + host.context()?.plugin + '/slash' : '')
+const callbackUrl = computed(() => settings.base_url.trim() ? settings.base_url.trim().replace(/\/+$/, '') + '/hooks/' + host.context()!.plugin + '/slash' : '')
 const canCreate = computed(() => !!configuredUrl.value && !dirty.value)
 const confirm = ref<{action: string; row: any} | null>(null)
 const params = ref('{}')

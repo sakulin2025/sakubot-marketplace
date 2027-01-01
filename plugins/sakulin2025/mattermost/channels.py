@@ -79,7 +79,7 @@ class ChannelSources(ChannelManagement):
             self.state.set(self.cursor_for(channel), self.state.get(old, int(time.time() * 1000)))
             self.config.update(channels=[{'id':channel,'mode':'manual'}], legacy_owner='')
             self.config.save()
-            old_source, new_source = self.id + '.owner', self.id + '.' + self.source_id(channel)
+            old_source, new_source = self.event_source('owner'), self.event_source(self.source_id(channel))
             self.runtime.conversation.migrate_source(old_source, new_source)
             settings = self.runtime.config.settings.conversation
             if old_source in settings.targets:
@@ -125,14 +125,14 @@ class ChannelSources(ChannelManagement):
         sender_name = line(details['nickname'] or details['display_name'] or user.get('username') or '未取得名称的发送者')
         from sakubot.message_tail import section
         tail = [section('source', [('session', '会话', 'Mattermost · ' + line(channel_name)[:100]),
-                                   ('sender', '发送者', sender_name[:120])], source='mattermost',
+                                   ('sender', '发送者', sender_name[:120])], source=self.id,
                         identities={'session': channel, 'sender': sender})]
         return name, details, tail
 
 
     def default_channel(self):
         current = self.runtime.store.kv_get('conversation.current', '')
-        prefix = self.id + '.channel_'
+        prefix = self.event_source('channel_')
         channel = current[len(prefix):] if current.startswith(prefix) else ''
         if channel in self.declared_channels:
             return channel

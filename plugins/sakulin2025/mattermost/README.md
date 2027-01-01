@@ -1,6 +1,6 @@
 # Mattermost 主会话
 
-可选内置插件，新部署默认关闭。通过插件管理启用，不自动导入第三方插件目录；配置与数据仍使用 `plugin_data/mattermost` 和插件 KV 命名空间。
+Mattermost 是预装第三方插件，默认关闭。启用后由框架按当前运行时 ID 管理配置、数据和事件源。
 
 启用插件后，在「会话连接 → Mattermost」页面填写服务器地址、机器人访问令牌和生效频道 ID 列表。保存时验证账号及各频道访问。页面提供连接状态、重连和近期日志；日志不记录令牌与消息正文。机器人账号需要加入所选频道，并能读取用户资料和收发消息。
 
@@ -18,7 +18,7 @@ Agent 工具包含用户、团队、频道和消息查询，发送消息与附�
 
 服务端需要开启自定义 Slash 指令，机器人账号需具备目标团队的 `manage_slash_commands` 权限。内部地址需要在 Mattermost 的 `ServiceSettings.AllowedUntrustedInternalConnections` 中允许对应主机名。停用只阻止本地接收；删除同时移除远端命令及自己的绑定，不删除脚本或执行记录。远端操作超时会保留待修复登记，不盲目重复创建。收到命令只排队执行脚本，不自动唤醒主 Agent；脚本可主动发送结果或按条件唤醒。升级会删除旧的手动令牌配置，只接受本插件创建并管理的命令；已托管命令的令牌保留。
 
-命令保存、修复与令牌轮换会自动回读远端配置并同步验证令牌，通过后才进入 ready。入口认证独立于下游事件动作，不因绑定 wake 或删除旧脚本而失效。403 拒绝原因写入 mattermost@sakulin2025.slash.rejected，按原因和指令限频，不记录令牌及消息内容。
+命令保存、修复与令牌轮换会自动回读远端配置并同步验证令牌，通过后才进入 ready。入口认证独立于下游事件动作，不因绑定 wake 或删除旧脚本而失效。403 拒绝原因写入 mattermost.slash.rejected，按原因和指令限频，不记录令牌及消息内容。
 
 ## 生效频道
 连接页以频道 ID 列表配置接入，机器人须已加入各频道；保存时检查频道访问。每个频道使用独立主对话源，响应跟随当前主会话源；消息实际开始处理或被安全点吸收时才切换。空列表不接收普通消息，Slash 和工具仍可使用。旧主人私聊首次连接时迁移为对应频道，不回放已处理消息。每次唤醒临时提供频道和真实发送者 ID、用户名及昵称。
@@ -33,15 +33,15 @@ Agent 工具包含用户、团队、频道和消息查询，发送消息与附�
 根消息随话题回复接收时读取，正文和作者时间作为本轮临时引用，不反复写入主对话模型历史；事件元数据保留供追踪。吸收更新跟随时同时更换引用。根消息读取失败不阻断本次唤醒，显示不可读取；附件不自动下载或调用图片模型。
 
 
-表情反馈泛事件：mattermost@sakulin2025.reaction_added.<channel_id>及mattermost@sakulin2025.reaction_removed.<channel_id>。在事件与脚本中绑定具体频道或通配模式，可筛选回应者ID、表情名。只接收他人对当前Bot消息的回应，排除自己的回应。监听无需新增主会话源，是否唤醒由事件绑定决定。已有mattermost_post_action的react/unreact/reactions可管理Bot表情，技能提供例子。WebSocket断线期间不保证补收表情事件。
+表情反馈泛事件：<运行时ID>.reaction_added.<channel_id>及<运行时ID>.reaction_removed.<channel_id>。在事件与脚本中绑定具体频道或通配模式，可筛选回应者ID、表情名。只接收他人对当前Bot消息的回应，排除自己的回应。监听无需新增主会话源，是否唤醒由事件绑定决定。已有mattermost_post_action的react/unreact/reactions可管理Bot表情，技能提供例子。WebSocket断线期间不保证补收表情事件。
 
 ## 当前安装路径
 
-Mattermost 是预装第三方插件，运行程序位于 `/data/plugins/mattermost`，配置保存在 `/data/plugin_data/mattermost`。
+程序目录为 `/data/plugins/<运行时ID>`，配置目录为 `/data/plugin_data/<运行时ID>`。
 
 ## 原生交互与Webhook
 
-mattermost_send新增原生body模式；其他路径使用mattermost_request。mattermost_webhook创建通用HTTP入口，事件为mattermost@sakulin2025.webhook.<入口ID>，可绑定脚本、wake或临时监听。回调地址复用斜杠命令页的SakuBot基础地址，无需启用Slash。详细字段、返回、原生按钮示例与身份边界见skills/mattermost/references/webhooks.md。旧专用按钮登记、mattermost_actions和mattermost.action.*.*入口已移除，不自动迁移旧按钮或旧绑定；用新Webhook URL更新消息即可。
+mattermost_send新增原生body模式；其他路径使用mattermost_request。mattermost_webhook创建通用HTTP入口，事件为<运行时ID>.webhook.<入口ID>，可绑定脚本、wake或临时监听。回调地址复用斜杠命令页的SakuBot基础地址，无需启用Slash。详细字段、返回、原生按钮示例与身份边界见skills/mattermost/references/webhooks.md。旧专用按钮登记、mattermost_actions和<运行时ID>.action.*.*入口已移除，不自动迁移旧按钮或旧绑定；用新Webhook URL更新消息即可。
 
 <!-- native-skills:start -->
 业务函数使用 `skill_search → skill_read → skill_tool(skill,func,args)`，直接执行，不需要工具加载。逐步交互工具以插件或 MCP 服务器为单位，通过 `tool_search → tool_load(type,id)` 整组加载。
