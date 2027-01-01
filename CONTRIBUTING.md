@@ -20,6 +20,11 @@
 
 ## 自定义图标
 
+图标在插件卡片、市场详情和菜单中使用同一圆角比例。PNG、JPEG、WebP 居中裁切铺满，SVG 保持比例并在四周各留 16% 空间。默认使用浅主题色背景。
+
+- 原色图标可以在 `plugin.json` 中设置 `"icon_background": "#19345C"`，支持 `#RGB` 和 `#RRGGBB`。
+- 透明底的单色 SVG 可设置 `"icon_monochrome": true`，按图形的不透明度使用当前主题主色，保留描边和镂空。请移除 SVG 中的实色底板。此模式不能同时设置 `icon_background`。
+
 插件可以附带自定义图片图标，支持 `.svg`、`.png`、`.webp`、`.jpeg`、`.jpg`，单文件不超过 64 KiB：
 
 - **自动发现**：在插件根目录放置 `icon.svg`、`icon.png`、`icon.webp`、`icon.jpeg` 或 `icon.jpg`（按此优先级）即可自动识别。

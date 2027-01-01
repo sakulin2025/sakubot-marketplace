@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from packaging.version import Version
-from validate_submission import inspect_package, _scan_package_tree, REPO_SLUG_RE
+from validate_submission import icon_style, inspect_package, _scan_package_tree, REPO_SLUG_RE
 
 
 SDK = json.loads(Path(__file__).with_name('sdk.json').read_text())
@@ -145,7 +145,10 @@ def build(root, output, rebuild=False):
                    'generation': SDK['generation']}
             sdk_changed = unchanged and prior.get('web', {}).get('build') == 'sdk' and prior['web'] != sdk
             if unchanged and prior.get('revision') and not sdk_changed and not rebuild and registry == previous.get('registry'):
-                rows.append(prior)
+                # Style metadata can be added to an existing release without changing its ZIP.
+                manifest = json.loads((package / 'plugin.json').read_text(encoding='utf-8-sig'))
+                style = icon_style(manifest, prior.get('icon_data', '').startswith('data:image/svg+xml;'))
+                rows.append({**prior, **style})
                 continue
             meta = inspect_package(package, owner.name, package.name)
             version = Version(meta['version'])

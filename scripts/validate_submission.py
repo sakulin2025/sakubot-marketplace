@@ -601,6 +601,24 @@ def _extract_icon_data(package: Path, manifest: dict) -> str:
     return f"data:{mime};base64,{base64.b64encode(content).decode('ascii')}"
 
 
+def icon_style(metadata, is_svg):
+    background = metadata.get('icon_background')
+    mono = metadata.get('icon_monochrome', False)
+    if type(mono) is not bool:
+        raise ValidationError('icon_monochrome 必须为布尔值')
+    if 'icon_background' in metadata:
+        if not isinstance(background, str) or not re.fullmatch(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?', background):
+            raise ValidationError('icon_background 必须为 #RGB 或 #RRGGBB')
+        if mono:
+            raise ValidationError('icon_background 与 icon_monochrome=true 不能同时使用')
+        return {'icon_background': background}
+    if mono:
+        if not is_svg:
+            raise ValidationError('icon_monochrome 仅适用于 SVG 图标')
+        return {'icon_monochrome': True}
+    return {}
+
+
 def inspect_package(package: Path, publisher: str, plugin_id: str) -> dict:
     if (not GITHUB_USER_RE.fullmatch(publisher) or publisher.lower() != publisher
             or not ID_RE.fullmatch(plugin_id) or plugin_id in RESERVED_IDS):
@@ -747,6 +765,7 @@ def inspect_package(package: Path, publisher: str, plugin_id: str) -> dict:
         "tags": tags,
         "icon": icon,
         "icon_data": icon_data,
+        **icon_style(manifest, icon_data.startswith("data:image/svg+xml;")),
         "license": license_name,
         "version": version,
         "requires_sakubot": requires_sakubot,
