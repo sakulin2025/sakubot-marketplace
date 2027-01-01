@@ -4,6 +4,7 @@ import random
 import time
 import uuid
 
+from sakubot.conversation import DeliveryRejected
 from websockets.asyncio.client import connect
 
 
@@ -19,6 +20,37 @@ class OneBot:
         self.send_lock = asyncio.Lock()
         self.target_locks = {}
         self.online = asyncio.Event()
+        self.probe_lock = asyncio.Lock()
+
+    @staticmethod
+    def status_error(status):
+        if not isinstance(status, dict) or status.get("online") is not True:
+            return "QQ 账号离线" if isinstance(status, dict) and status.get("online") is False else "NapCat 在线状态未知"
+        return "NapCat 服务异常" if status.get("good") is False else ""
+
+    def health(self, error):
+        if self.error == error and self.online.is_set() == (not error):
+            return
+        self.error = error
+        if error:
+            self.online.clear()
+        else:
+            self.online.set()
+        self.changed()
+        self.runtime.store.log("warning" if error else "info", self.plugin.id,
+                               "qq.health", data={"online": not error, "reason": error})
+
+    async def probe(self):
+        async with self.probe_lock:
+            ws = self.ws
+            try:
+                status = await asyncio.wait_for(self._call("get_status"), 5)
+                error = self.status_error(status)
+            except Exception:
+                error = "NapCat 健康检查失败"
+            if ws is not None and ws is self.ws:
+                self.health(error)
+            return ws is not None and ws is self.ws and not error
 
     async def call(self, action, params=None):
         if not self.online.is_set():
@@ -60,6 +92,10 @@ class OneBot:
                 if future and not future.done():
                     future.set_result(packet)
             elif packet.get("post_type"):
+                if self.plugin.settings.backend == "napcat" and packet.get("meta_event_type") == "heartbeat":
+                    error = self.status_error(packet.get("status"))
+                    if error:
+                        self.health(error)
                 if (self.plugin.settings.backend == 'snowluma' and packet.get('post_type') == 'notice'
                         and packet.get('notice_type') in ('bot_status', 'bot_offline')
                         and (packet.get('sub_type') == 'offline' or packet.get('notice_type') == 'bot_offline')
@@ -69,6 +105,10 @@ class OneBot:
                 await self.plugin.receiver.ingest(packet)
 
     def changed(self):
+        # The framework withdraws state declarations before cancelling plugin jobs.
+        state = self.plugin.states.read(self.plugin.health_id)
+        if state["status"] != "unavailable" and state["value"] != self.online.is_set():
+            self.plugin.states.update("online", self.online.is_set())
         self.runtime.registry.revision = uuid.uuid4().hex
         self.runtime.live.publish('plugin.state', plugin_id=self.plugin.id, online=self.online.is_set(), error=self.error, retry_at=self.retry_at)
 
@@ -90,12 +130,16 @@ class OneBot:
                         self.nickname = str(login.get("nickname", ""))
                         if self.self_id == settings.owner_id:
                             raise RuntimeError("Agent QQ 不能与主人 QQ 相同")
-                        self.error, self.retry_at = "", 0
-                        self.online.set()
-                        was_online = True
+                        self.retry_at = 0
                         connected_at = time.monotonic()
-                        self.changed()
-                        self.runtime.store.log("info", self.plugin.id, "qq.connected", data={"self_id": self.self_id})
+                        if settings.backend == "napcat":
+                            while not reader.done():
+                                await self.probe()
+                                was_online |= self.online.is_set()
+                                await asyncio.wait({reader}, timeout=15)
+                        else:
+                            self.health("")
+                            was_online = True
                         await reader
                         raise RuntimeError('QQ 协议端连接已关闭')
                     finally:
@@ -150,12 +194,15 @@ class OneBot:
                 if index:
                     await asyncio.sleep(random.uniform(settings.reply_interval_min, settings.reply_interval_max))
                 # A disconnect terminates the rest of this response; never replay a partial send.
-                if not self.online.is_set():
-                    raise RuntimeError('QQ 已断线，剩余分段未发送；已发送内容不自动重放')
                 identifier = delivery_id if len(plan) == 1 else delivery_id + ':part:' + str(index)
                 text = ''.join(str(segment.get('data', {}).get('text', '')) for segment in message if segment.get('type') == 'text')
                 params = {**self.target_params(target), 'message': message}
-                results.append(await self.action('send_msg', params, identifier, target, text))
+                try:
+                    results.append(await self.action('send_msg', params, identifier, target, text))
+                except DeliveryRejected as exc:
+                    if results:
+                        raise RuntimeError("QQ 部分分段已发送，不自动重放") from exc
+                    raise
         if len(results) == 1:
             return results[0]
         return {'parts': len(results), 'results': results, 'skipped': not results}
@@ -168,6 +215,9 @@ class OneBot:
                 return json.loads(old["result"])
             if old["status"] != "pending":
                 raise RuntimeError("该操作已有记录且结果不确定或失败，不自动重试，请检查执行记录")
+        if not self.online.is_set() or (self.plugin.settings.backend == "napcat" and not await self.probe()):
+            raise DeliveryRejected(self.error or "QQ 不可用")
+        if old:
             store.execute("UPDATE deliveries SET status='sending' WHERE id=?", (delivery_id,))
         else:
             store.execute("""INSERT INTO deliveries (id,target,text,action,params,status,at)

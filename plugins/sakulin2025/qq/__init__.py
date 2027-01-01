@@ -66,6 +66,9 @@ class Extension(MainSources, ExternalReplies, Plugin):
         self.messages = Messages(self)
         self.receiver = Receiver(self)
         self.client = OneBot(self)
+        self.health_id = self.states.declare("online", "QQ 在线状态", type="boolean",
+            description="协议连接及账号健康检查通过时为真")
+        self.states.update("online", False)
         self.page('manage', 'QQ', Path(__file__).parent / 'web' / 'dist', icon='connection', order=15,
             aliases=('/qq', '/connection', '/people', '/extensions/qq/connection', '/extensions/qq/people', '/extensions/external_reply/manage'), group_id='conversation')
         self.api('config', self.get_config)
