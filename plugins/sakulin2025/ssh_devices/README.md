@@ -48,7 +48,7 @@ allowed_agents/tools 支持逐行 ID/原始工具名字符串或字符串数组�
 
 ## 工作空间和文件传输
 
-每个已登记设备都动态声明为 `ssh_devices:<设备 ID>`。用 `workspace_list_sources` 查看，用 `workspace_switch` 设置本轮 Shell 目标，或给 `workspace_shell` 显式传 `workspace_id`。默认目录为 SSH 用户主目录，Windows 使用 PowerShell，Linux/macOS 使用 POSIX sh。每条命令独立运行，使用 `cwd` 指定初始目录。迁移旧持久终端调用时，将相关命令放进一次调用，或在各次调用显式提供 `cwd` 和环境变量。
+每个已登记设备都动态声明为 `<运行时ID>:<设备 ID>`。用 `workspace_list_sources` 查看，用 `workspace_switch` 设置本轮 Shell 目标，或给 `workspace_shell` 显式传 `workspace_id`。默认目录为 SSH 用户主目录，Windows 使用 PowerShell，Linux/macOS 使用 POSIX sh。每条命令独立运行，使用 `cwd` 指定初始目录。迁移旧持久终端调用时，将相关命令放进一次调用，或在各次调用显式提供 `cwd` 和环境变量。
 
 `ssh_file` 用相同的 `workspace_id` 连接 SFTP。上传提供本地共享工作空间相对路径 `local_path` 和远端 `path`。下载提供远端 `path`，成功后返回本地 `workspace_path` 和 `artifact`。相对远端路径基于 SFTP 默认目录。
 

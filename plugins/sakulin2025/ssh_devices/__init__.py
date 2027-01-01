@@ -185,7 +185,7 @@ class Extension(Plugin):
 
         Args:
             action: list/get/add/update/remove/connect/disconnect/reconnect。
-            source_id: 已有连接的本地 ID、唯一名称或完整 ssh_devices:ID；list/add 留空。返回 source_id 用于框架 mcp_tools。
+            source_id: 已有连接的本地 ID、唯一名称或列表返回的完整 source_id；list/add 留空。返回 source_id 用于框架 mcp_tools。
             device: add 的实际设备 ID 或唯一名称；list 可按设备筛选；update 可更换设备。
             details: add/update 配置。name 必填；mode 为 stdio（默认）或 streamable-http；stdio 填 command（远端可执行命令）、args_json（JSON 字符串数组），可选 cwd/env_json/platform(auto/posix/windows)；HTTP 填 url、可选 headers_json。enabled 默认 false，请求立即连接时设 true。allowed_agents/tools 接受逐行字符串或字符串数组（如 ["*"]），* 表示全部；connect_timeout/call_timeout/refresh_interval 为 1～86400 的数值秒数，不能传字符串或布尔值。空密钥字段保留，{} 字符串清空。查询返回 ready、tool_count、phase/progress、deadline_at、next_retry_at、stderr_tail（最近200行）、exit_code 和 hint；连接中先看阶段和截止时间，不把 tool_count=0 当成就绪。Windows Session 0 错误应按 hint 使用交互桌面 daemon；Cua Driver 使用 mcp --socket 连接同用户 named pipe，不要反复裸启动。macOS 首次 TCC 授权归属实际 CuaDriver app/daemon，需在桌面完成。Windows 使用 node.exe/python.exe 等解释器和脚本参数，避免 cmd/ps1 包装器。
         """
