@@ -267,7 +267,7 @@
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB0PSIxNzk4NzI0NDI3OTA2IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjExOTA5IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiPjxwYXRoIGQ9Ik04MjQuOCA2MTMuMmMtMTYtNTEuNC0zNC40LTk0LjYtNjIuNy0xNjUuM0M3NjYuNSAyNjIuMiA2ODkuMyAxMTIgNTExLjUgMTEyIDMzMS43IDExMiAyNTYuMiAyNjUuMiAyNjEgNDQ3LjljLTI4LjQgNzAuOC00Ni43IDExMy43LTYyLjcgMTY1LjMtMzQgMTA5LjUtMjMgMTU0LjgtMTQuNiAxNTUuOCAxOCAyLjIgNzAuMS04Mi40IDcwLjEtODIuNCAwIDQ5IDI1LjIgMTEyLjkgNzkuOCAxNTktMjYuNCA4LjEtODUuNyAyOS45LTcxLjYgNTMuOCAxMS40IDE5LjMgMTk2LjIgMTIuMyAyNDkuNSA2LjMgNTMuMyA2IDIzOC4xIDEzIDI0OS41LTYuMyAxNC4xLTIzLjgtNDUuMy00NS43LTcxLjYtNTMuOCA1NC42LTQ2LjIgNzkuOC0xMTAuMSA3OS44LTE1OSAwIDAgNTIuMSA4NC42IDcwLjEgODIuNCA4LjUtMS4xIDE5LjUtNDYuNC0xNC41LTE1NS44eiIgcC1pZD0iMTE5MTAiPjwvcGF0aD48L3N2Zz4=",
       "icon_monochrome": true,
       "license": "",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -280,11 +280,11 @@
       "id": "qq",
       "publisher": "sakulin2025",
       "package_id": "qq@sakulin2025",
-      "source_hash": "37963a8b345b5f639c255c8622c3848e696f80ee2293b7e46c1f7a0d6f21e297",
+      "source_hash": "fe892571331dc2256681da29aaaf4d3aba7e3b719173b60fe208cfc896fbbe7d",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.qq-v1.1.1-r1/sakulin2025.qq-v1.1.1-r1.zip",
-        "sha256": "a8be567c264196e392bc6e93a3f7e2d4af7e22b0dc01be0942ea44cf2df2a5a9"
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.qq-v1.2.0-r1/sakulin2025.qq-v1.2.0-r1.zip",
+        "sha256": "285b8ca3ff04f7bb7c4866bced3043b442ba150e03aa90deeaaaef0dc6ef65ad"
       }
     },
     {
