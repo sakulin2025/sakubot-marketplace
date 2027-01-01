@@ -1,7 +1,8 @@
 {
   "name": "ha_control",
   "label": "Home Assistant",
-  "version": "1.2.0",
+  "version": "1.2.1",
+  "summary": "连接到你的智能家居，输入凭据后，你无需手动配置，你的 Agent 询问你几个问题后即可开始使用！",
   "settings": {
     "fields": [
       {
