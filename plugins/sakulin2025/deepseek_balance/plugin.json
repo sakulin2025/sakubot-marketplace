@@ -2,7 +2,8 @@
   "icon_monochrome": true,
   "name": "deepseek_balance",
   "label": "DeepSeek 余额查询",
-  "version": "2.1.0",
+  "version": "2.1.1",
+  "summary": "查询 DeepSeek 余额，并在余额预警时提醒你，此插件还提供了谷峰时期状态，供你快速实现更经济友好的自动化 Agent 操作",
   "settings": {
     "fields": [
       {
