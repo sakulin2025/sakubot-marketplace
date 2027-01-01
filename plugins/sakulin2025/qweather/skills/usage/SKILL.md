@@ -9,7 +9,7 @@ functions: {"qweather_geo": {"backend": "qweather_geo", "timeout": 120}, "qweath
 <!-- skill-execution:start -->
 ## 调用方式
 
-先阅读本技能的流程与限制，再直接使用 `skill_tool(skill="qweather@sakulin2025.usage", func="函数名", args={...})`。
+先阅读本技能的流程与限制，再直接使用 `skill_tool(skill="{{plugin_id}}.usage", func="函数名", args={...})`。
 `skill_read` 的 `functions` 给出当前函数、参数和可用状态；本文中的原方法名对应同名技能函数。
 技能函数独立于模型工具，不需要 `tool_load`，也不逐个暴露为模型工具。
 结果在 `result` 中；大结果返回 `result_path`。写操作结果未知时先查状态，不自动重放。
