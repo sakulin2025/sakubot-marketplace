@@ -120,7 +120,7 @@ class MattermostTools:
             if not isinstance(post,dict) or not post.get('id'):
                 raise RuntimeError('原生发送未返回消息ID，结果未知，请查询后处理')
             if channel in self.declared_channels and body.get('message'):
-                inv.metadata.setdefault('sent_source_texts',{}).setdefault(self.id+'.'+self.source_id(channel),[]).append(body['message'])
+                inv.metadata.setdefault('sent_source_texts',{}).setdefault(self.event_source(self.source_id(channel)),[]).append(body['message'])
             return {**post,'channel_id':channel,'root_id':post.get('root_id') or '',
                     'split':False,'part_count':1,'post_ids':[post['id']]}
         channel, user = args.get('channel_id', ''), args.get('user_id', '')
@@ -142,7 +142,7 @@ class MattermostTools:
             ids.append(uploaded['id'])
         posts = await self.sender.send(channel, message, root_id=root, file_ids=ids)
         if channel in self.declared_channels and message:
-            inv.metadata.setdefault('sent_source_texts', {}).setdefault(self.id + '.' + self.source_id(channel), []).append(message)
+            inv.metadata.setdefault('sent_source_texts', {}).setdefault(self.event_source(self.source_id(channel)), []).append(message)
         return {**posts[0], 'channel_id':channel, 'root_id':root, 'split': len(posts) > 1, 'part_count': len(posts),
                 'post_ids': [post['id'] for post in posts]}
 

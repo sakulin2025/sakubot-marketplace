@@ -79,7 +79,7 @@ class Threads:
             raise ValueError('thread_id与root_id不一致，请只指定一个话题')
         if not explicit:
             from sakubot.reply_location import resolve
-            key=self.id+'.'+self.source_id(channel)
+            key=self.event_source(self.source_id(channel))
             context=resolve(inv.metadata.get('_reply_location'),key)
             return context.get('root_id','') if context.get('channel_id')==channel else ''
         value=args.get('thread_id',args.get('root_id',''))

@@ -57,7 +57,7 @@ post = await tools["mattermost_send"](body={
 
 ## 事件结构
 
-声明：`mattermost@sakulin2025.webhook.*`。实际来源由创建结果source给出，即`mattermost@sakulin2025.webhook.<入口ID>`。请求可来自Mattermost按钮、菜单或其他HTTP服务；不需要原消息或频道，不自动切换主会话源，不自动唤醒，行为由绑定决定。
+声明：`{{plugin_id}}.webhook.*`。实际来源由创建结果source给出，即`{{plugin_id}}.webhook.<入口ID>`。请求可来自Mattermost按钮、菜单或其他HTTP服务；不需要原消息或频道，不自动切换主会话源，不自动唤醒，行为由绑定决定。
 
 事件外层为普通`{id,source,at,data}`字典，data为：
 

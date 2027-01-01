@@ -48,14 +48,9 @@ class Settings(BaseModel):
                 or parts.username or parts.password or parts.query or parts.fragment
                 or any(char.isspace() for char in value)):
             raise ValueError('请填写有效的 http(s):// SakuBot 基础地址')
-        if parts.path.rstrip('/').endswith('/hooks/mattermost/slash'):
-            raise ValueError('只需填写 SakuBot 基础地址，不要包含 /hooks/mattermost/slash')
+        if '/hooks/' in parts.path and parts.path.rstrip('/').endswith('/slash'):
+            raise ValueError('只需填写 SakuBot 基础地址，不要包含 Slash 回调路径')
         return value.rstrip('/') + '/'
-
-    @staticmethod
-    def callback_url(base, owner='mattermost'):
-        base = Settings.validate_slash_base(base)
-        return base + 'hooks/' + owner + '/slash' if base else ''
 
     @model_validator(mode='before')
     @classmethod

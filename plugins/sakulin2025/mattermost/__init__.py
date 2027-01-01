@@ -296,8 +296,8 @@ class Extension(Reactions, Threads, ChannelSources, MattermostTools, Plugin):
             return
         channel = post['channel_id']
         cursor_key = self.cursor_for(channel)
-        uid = 'main-source:' + self.id + '.' + self.source_id(channel) + ':' + post_id
-        if self.runtime.store.one('SELECT id FROM events WHERE uid IN (?,?)', (uid, 'main-source:' + self.id + '.owner:' + post_id)):
+        uid = 'main-source:' + self.event_source(self.source_id(channel)) + ':' + post_id
+        if self.runtime.store.one('SELECT id FROM events WHERE uid IN (?,?)', (uid, 'main-source:' + self.event_source('owner') + ':' + post_id)):
             self.state.set(cursor_key, max(int(self.state.get(cursor_key, 0)), timestamp))
             return
         content = str(post.get('message') or '').strip()

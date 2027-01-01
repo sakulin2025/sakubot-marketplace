@@ -1,12 +1,7 @@
 {
+  "icon_monochrome": true,
   "name": "mattermost",
   "label": "Mattermost",
-  "version": "2.0.3",
-  "icon": "connection",
-  "category": "messaging",
-  "homepage": "https://github.com/sakulin2025/sbp-mattermost",
-  "summary": "接入 Mattermost 频道和私信，支持消息、线程与回调。",
-  "web": {
-    "build": "sdk"
-  }
+  "version": "2.1.0",
+  "icon": "connection"
 }
