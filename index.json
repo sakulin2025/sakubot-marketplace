@@ -43,7 +43,7 @@
     },
     {
       "name": "AList",
-      "summary": "",
+      "summary": "让你的 Agent 访问并使用你部署的 Alist 私有云存储",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -54,8 +54,9 @@
       "tags": [],
       "icon": "plugins",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI1MiIgaGVpZ2h0PSIxMjUyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8Zz4KICA8ZyBpZD0iIzcwYzZiZWZmIj4KICAgPHBhdGggaWQ9InN2Z18yIiBkPSJtNjM0LjM3LDEzOC4zOGMxMS44OCwtMS4zNiAyNC4yNSwxLjMgMzQuMTgsOC4wOWMxNC45Niw5LjY2IDI1LjU1LDI0LjQxIDM0LjQ5LDM5LjUxYzQwLjU5LDY4LjAzIDgxLjQ1LDEzNS45MSAxMjIuMDIsMjAzLjk2YzU0LjAyLDkwLjk5IDEwOC4wNiwxODEuOTcgMTYxLjk0LDI3My4wNmMzNy4yOCw2MyA3NC42NSwxMjUuOTYgMTEyLjE4LDE4OC44MmMyNC43Miw0MS45OSA1MC4yMSw4My41NCA3My44NCwxMjYuMTZjMTAuMTgsMTcuODQgMTUuNzcsMzguNDQgMTQuOTMsNTkuMDNjLTAuNTksMTUuOTIgLTMuNDgsMzIuMjggLTExLjg0LDQ2LjA4Yy0xMS43MywxOS40NiAtMzEuMzksMzMuMiAtNTIuNzEsNDAuMzZjLTExLjM3LDQuMDkgLTIzLjMsNi44NyAtMzUuNDMsNi44OWMtMTMyLjMyLC0wLjA1IC0yNjQuNjQsMC4wNCAtMzk2Ljk1LDAuMDNjLTExLjM4LC0wLjI5IC0yMi45NSwtMS42IC0zMy42MywtNS43MmMtNy44MSwtMy4zMyAtMTUuNSwtNy40MyAtMjEuNjEsLTEzLjQyYy0xMC40MywtMTAuMzIgLTE3LjE5LC0yNC45NiAtMTUuMzgsLTM5LjgzYzAuOTQsLTEwLjM5IDMuNDgsLTIwLjY0IDcuNzYsLTMwLjE2YzQuMTUsLTkuNzcgOS45OSwtMTguNjcgMTUuMDYsLTI3Ljk3YzIyLjEzLC0zOS40NyA0NS4zMSwtNzguMzUgNjkuNDIsLTExNi42NWM3LjcyLC0xMi4wNSAxNC40NCwtMjUuMDcgMjUuMTIsLTM0Ljg3YzExLjM1LC0xMC4zOSAyNS42LC0xOC41NCA0MS4yMSwtMTkuNmMxMi41NSwtMC41MiAyNC44OSwzLjgyIDM1LjM1LDEwLjU1YzExLjgsNi45MiAyMS4wOSwxOC40NCAyNC4yLDMxLjg4YzQuNDksMTcuMDEgLTAuMzQsMzQuODggLTcuNTUsNTAuNDJjLTguMDksMTcuNjUgLTE5LjYyLDMzLjY3IC0yNS44MSw1Mi4xOGMtMS4xMyw0LjIxIC0yLjY2LDkuNTIgMC40OCwxMy4yM2MzLjE5LDMgNy42Miw0LjE4IDExLjc3LDUuMjJjMTIsMi42NyAyNC4zOCwxLjk4IDM2LjU5LDIuMDZjNDUsLTAuMDEgOTAsMCAxMzUsMGM4LjkxLC0wLjE1IDE3LjgzLDAuMyAyNi43NCwtMC4yMmM2LjQzLC0wLjc0IDEzLjQ0LC0xLjc5IDE4LjQ0LC02LjI4YzMuMywtMi45MiAzLjcxLC03Ljg1IDIuNDYsLTExLjg1Yy0yLjc0LC04Ljg2IC03LjQ2LC0xNi45MyAtMTIuMTIsLTI0Ljg5Yy0xMTkuOTksLTIwNC45MSAtMjM5LjMxLC00MTAuMjIgLTM2MC41NiwtNjE0LjRjLTMuOTYsLTYuNTYgLTcuMzYsLTEzLjY4IC0xMy4wMywtMTguOThjLTIuOCwtMi42OSAtNi45NSwtNC4yMiAtMTAuNzcsLTMuMTFjLTMuMjUsMS4xNyAtNS40NSw0LjAzIC03LjYxLDYuNTdjLTUuMzQsNi44MSAtMTAuMTIsMTQuMDYgLTE0LjUxLDIxLjUyYy0yMC44OSwzMy45NSAtNDAuODgsNjguNDQgLTYxLjM1LDEwMi42NGMtMTE3LjksMTk4LjQzIC0yMzUuODIsMzk2Ljg1IC0zNTMuNzEsNTk1LjI5Yy03LjMxLDEzLjQ2IC0xNS4wOSwyNi42NyAtMjMuNTcsMzkuNDNjLTcuNDUsMTAuOTYgLTE2LjQ5LDIxLjIzIC0yOC4xNCwyNy44M2MtMTMuNzMsNy45NCAtMzAuNjksMTEuMDkgLTQ2LjA4LDYuNTRjLTExLjIzLC0zLjQ3IC0yMi4wOSwtOS4xMiAtMzAuMTMsLTE3Ljg0Yy0xMC4xOCwtMTAuMDggLTE0LjY5LC0yNC44MyAtMTQuMTcsLTM4Ljk0YzAuNTIsLTE0Ljg2IDUuNDksLTI5LjM0IDEyLjk4LC00Mi4xYzcxLjU4LC0xMjEuNTkgMTQzLjYyLC0yNDIuOTIgMjE1LjkzLC0zNjQuMDljMzcuMiwtNjIuOCA3NC4yMywtMTI1LjY5IDExMS42NCwtMTg4LjM2YzM3Ljg0LC02My41IDc1Ljc3LC0xMjYuOTQgMTEzLjQ0LC0xOTAuNTRjMjEuMDIsLTM1LjgyIDQyLjE5LC03MS41NiA2NC4yOCwtMTA2Ljc0YzYuNzksLTExLjE1IDE1LjU4LC0yMS4xNSAyNi4xNiwtMjguODVjOC42OCwtNS45MiAxOC40MiwtMTEgMjkuMDUsLTExLjk0eiIgZmlsbD0iIzcwYzZiZSIvPgogIDwvZz4KICA8ZyBpZD0iIzFiYTBkOGZmIj4KICAgPHBhdGggaWQ9InN2Z18zIiBkPSJtNjI4LjM1LDYwOC4zOGMxNy44MywtMi44NyAzNi43MiwxLjM5IDUxLjUsMTEuNzhjMTEuMjIsOC42NiAxOS4wMSwyMS42NCAyMS4yNiwzNS42NWMxLjUzLDEwLjY4IDAuNDksMjEuNzUgLTMuNDQsMzEuODRjLTMuMDIsOC43MyAtNy4zNSwxNi45NCAtMTIuMTcsMjQuODFjLTY4Ljc2LDExNS41OCAtMTM3LjUsMjMxLjE3IC0yMDYuMjcsMzQ2Ljc1Yy04LjgsMTQuNDcgLTE2LjgyLDI5LjQ3IC0yNi45Niw0My4wN2MtNy4zNyw5LjExIC0xNi41OCwxNi44NSAtMjcuMjEsMjEuODljLTIyLjQ3LDExLjk3IC01MS43OSw0LjY3IC02OC44OCwtMTMuMzNjLTguNjYsLTguNjkgLTEzLjc0LC0yMC42MyAtMTQuNCwtMzIuODRjLTAuOTgsLTEyLjY0IDEuODEsLTI1LjQyIDcuNTMsLTM2LjY5YzUuMDMsLTEwLjk2IDEwLjk4LC0yMS40NSAxNy4xOSwtMzEuNzdjMzAuMjIsLTUwLjg0IDYwLjE3LC0xMDEuODQgOTAuMywtMTUyLjczYzQxLjI0LC02OS45OCA4My4xNiwtMTM5LjU1IDEyNC42NiwtMjA5LjM3YzQuNDEsLTcuOTQgOS45MSwtMTUuMjYgMTYuMDksLTIxLjljOC4zMywtOC40NiAxOC45LC0xNS4zIDMwLjgsLTE3LjE2eiIgZmlsbD0iIzFiYTBkOCIvPgogIDwvZz4KIDwvZz4KPC9zdmc+",
+      "icon_background": "#202126",
       "license": "",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -70,17 +71,16 @@
       "id": "alist_manage",
       "publisher": "sakulin2025",
       "package_id": "alist_manage@sakulin2025",
-      "source_hash": "502b48b2cf1c74ab6896baea4842a7201c3559c2a8ca2833d7b86f9f03abc52e",
+      "source_hash": "a287c2d261e1c79f964d9efc325320d9d8bedd0e9ddf74a7c851f3597d934b94",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.alist_manage-v1.1.0-r1/sakulin2025.alist_manage-v1.1.0-r1.zip",
-        "sha256": "4235e6e493363af1ae22d7fea9a579871f27885274e748aacebce4ccd4be6c8b"
-      },
-      "icon_background": "#202126"
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.alist_manage-v1.1.1-r1/sakulin2025.alist_manage-v1.1.1-r1.zip",
+        "sha256": "fe56cb126bf97bd1914b2dc6d8adcc5d35b5e76bfc1e32319187bf67f9c30f64"
+      }
     },
     {
       "name": "DeepSeek 余额查询",
-      "summary": "插件设置默认启用轮询，间隔 120 分钟，预警值 10（支持小数）。供应商 ID 留空查询全部 DeepSeek 官方供应商，也可指定单个 ID；复用框架 Key。",
+      "summary": "查询 DeepSeek 余额，并在余额预警时提醒你，此插件还提供了谷峰时期状态，供你快速实现更经济友好的自动化 Agent 操作",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -91,8 +91,9 @@
       "tags": [],
       "icon": "plugins",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB0PSIxNzk4NzgwNTIxMDM2IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEzOTEgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9Ijg2OTciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjcxLjY3OTY4NzUiIGhlaWdodD0iMjAwIj48cGF0aCBkPSJNMTI5MC40ODYzMTgyNiAxMzQuMjY0MDQ1NDljLTEyLjEzNzU5MDg0LTYuMDcwMTc2MjYtMTcuMzc3ODgxNzYgNS40OTk4ODktMjQuNDY4NDk5MzkgMTEuMzc5NTA5MjItMi40MTY0NzE0MyAxLjg5NzI3NTI5LTQuNDc5NDQ3NjMgNC4zNjM0NTctNi41NDI0MjM4MSA2LjYzOTA4MjY4LTE3LjczNTUxOTU0IDE5LjM0NTU3OTkzLTM4LjQ1NjQxNjkyIDMyLjA1NDgzODg2LTY1LjU1Njc5ODkzIDMwLjUzNzI5NDc5LTM5LjU5NDIyOTc2LTIuMjc1NjI1NjctNzMuNDA0MTE3MzEgMTAuNDMyMjUyNDItMTAzLjI3ODYwODUxIDQxLjM0OTI3ODQ1LTYuMzUzMjQ4NjItMzguMTI1MDE1MTQtMjcuNDU1MjU4MDgtNjAuODg1NDE0NC01OS41ODA1MTk4My03NS40OTA1Njc3OC0xNi44MzM4MzA0Ny03LjU4NjMzOTQ4LTMzLjgwOTg4NzU1LTE1LjE3NDA1OTgxLTQ1LjU5Mzk4MzE0LTMxLjY3NjQ4ODQ4LTguMjAyMTk0NDktMTEuNzU5MjQwNDQtMTAuNDMyMjUyNDItMjQuODQ2ODQ5NzYtMTQuNTU2ODIzOTYtMzcuNzQzOTAzMDYtMi42MDg0MDgzMS03Ljc3Njg5NTUyLTUuMjE2ODE2NjQtMTUuNzQyOTY2MjMtMTMuOTg3OTE3NTQtMTcuMDcxMzM1MTEtOS41NTU0MTg0OS0xLjUxNzU0NDA3LTEzLjI3ODE2NTM1IDYuNjM5MDgyNjctMTcuMDI0Mzg2NTEgMTMuNDY3MzQwNTUtMTQuOTM2NTU1MTggMjcuODgxOTM3OS0yMC43NDU3NTI1MiA1OC42MDk3ODg3NC0yMC4xNTMzNzE4MSA4OS43MTU5ODk5NiAxLjI4MTQyMDI5IDY5Ljk5MDY3ODc5IDMwLjI1NDIyMjQzIDEyNS43NTQ1NTQ1OSA4Ny43NzMxNDY5MSAxNjUuMzk3MTEzNzkgNi41NDM4MDQ2NiA0LjU1MTI1MTM0IDguMjI3MDQ5NjIgOS4xMDM4ODM1NSA2LjE2NDA3MzQ0IDE1Ljc0MTU4NTM3LTMuOTExOTIyMDYgMTMuNjU2NTE1NzMtOC42MDY3ODA4NSAyNi45MzQ2ODEwOS0xMi43MDc4NzgwOSA0MC41OTExOTY4NC0yLjYwOTc4OTE1IDguNzI1NTMzMTYtNi41MjAzMzAzNyAxMC42MjE0Mjc2MS0xNS42OTYwMTc2NCA2LjgyODI1Nzg3LTMxLjU1NzczNjE2LTEzLjQ2NzM0MDU1LTU4LjgyMzgxOTA2LTMzLjM4MzIwNzczLTgyLjkzNjA2MTUxLTU3LjQ3MDU5NTA1LTQwLjg5Nzc0MzUtNDAuNDAyMDIxNjQtNzcuODg0OTQ1NzgtODQuOTc1NTYzNDEtMTIzLjk5OTUwNTkyLTExOS44NzQ5MzQzOGE1NDUuMzE2MTM0NDcgNTQ1LjMxNjEzNDQ3IDAgMCAwLTMyLjg4NDcyNDItMjIuOTUwOTU1MzJjLTQ3LjA2MzE5Nzc3LTQ2LjY1OTk5MjI2IDYuMTY0MDczNDQtODQuOTc0MTgyNTcgMTguNDkzNjAxMTMtODkuNTI2ODE0NzYgMTIuODczNTc4OTktNC43NDE4MDczOSA0LjQ4MDgyODQ3LTIxLjA1MzY4MDAzLTM3LjE3NjM3NzQ1LTIwLjg2NDUwNDg0cy03OS43NTg3NDY3NyAxNC40MTU5NzgxOS0xMjguMzE2MDE0MzMgMzMuMzgzMjA3NzRjLTcuMTExMzMwMjQgMi44NDQ1MzIwOS0xNC41ODE2NzkwOSA0LjkzMDk4MjU4LTIyLjIxNDk2NzE2IDYuNjM5MDgyNjgtNDQuMDk5OTEzMzctOC41MzYzNTc5Ni04OS44NTgyMTY1Ny0xMC40MzIyNTI0Mi0xMzcuNjgwODc2NzctNC45MzIzNjM0Mi05MC4wMjM5MTc0NSAxMC4yNDMwNzcyMy0xNjEuOTM1MzQ1ODMgNTMuNjc4ODA2MTUtMjE0LjgwNjM2MDEzIDEyNy44NDEwMDUwOC02My40OTM4MjI3MyA4OS4xNDcwODM1NC03OC40NTUyMzMwNSAxOTAuNDM0NTE5NTgtNjAuMTI3MzMyOCAyOTYuMDgyNjUwOTQgMTkuMjA0NzM0MTcgMTExLjMzOTk1NzI1IDc0Ljg5NjgwNjI0IDIwMy41MjIxMjg5MSAxNjAuNDQxMjc2MDggMjc1LjU5Nzg3NzM3IDg4LjcyMDQwMzcyIDc0LjczMTEwNTMzIDE5MC44ODQ2NzM3MSAxMTEuMzM5OTU3MjUgMzA3LjQ0MDA2NjcxIDEwNC4zMjI1MjQxOCA3MC43OTU3MDg5OS00LjE3NDI4MTggMTQ5LjYwNTgxODEzLTEzLjg0NzA3MTc3IDIzOC41MTUzOTcwNS05MC42NjYwMDg0NSAyMi40Mjg5OTc0OSAxMS4zODA4OTAwNyA0NS45NzIzMzM1MSAxNS45MzM1MjIyNiA4NC45OTkwMzc3IDE5LjM0Njk2MDc3IDMwLjA4NzE0MDY5IDIuODQ0NTMyMDkgNTkuMDM2NDY4NTQtMS41MTc1NDQwNyA4MS40NDE5OTE3Ni02LjI1OTM1MTQzIDM1LjExMzQwMTI5LTcuNTg2MzM5NDggMzIuNjcwNjkzODctNDAuNzgwMzcyMDIgMTkuOTg2MjkwMDYtNDYuODQ5MTY3NDUtMTAyLjkyMjM1MTU5LTQ4LjkzNjk5ODc3LTgwLjMyNzY1MzIxLTI5LjAyMTEzMTU3LTEwMC44NTkzNzUzOS00NS4xNDI0NDgxOSA1Mi4zMDIxMDc4NS02My4xNjI0MjA5MyAxMzEuMTEyMjE2OTktMTI4Ljc5MTAyMzU2IDE2MS45MzUzNDU4NS0zNDEuNDE1NjU1MTkgMi40NDEzMjY1Ny0xNi44ODA3NzkwNiAwLjM3ODM1MDM5LTI3LjUwMjIwNjY3IDAtNDEuMTU4NzIyNDEtMC4xOTA1NTYwMy04LjM0NTgwMTkzIDEuNjU4Mzg5ODItMTEuNTcxNDQ2MSAxMS4wMjQ2MzMxNC0xMi41MTg3MDI5IDI1Ljc3MjAxMzEyLTMuMDM1MDg4MTIgNTAuODA5NDE4OTItMTAuMjQzMDc3MjMgNzMuNzgzODQ4NTItMjMuMTQwMTMwNTEgNjYuNjY5NzU2NjItMzcuMTc2Mzc3NDggOTMuNTc5NTgyNTgtOTguMjUyMzQ3OTMgOTkuOTM0MjEyMDQtMTcxLjQ2NzI5MDA0IDAuOTQ4NjM3NjQtMTEuMTkwMzM0MDMtMC4xODkxNzUxOC0yMi43NjAzOTkyOS0xMS43ODQwOTU1Ny0yOC42NDAwMTk1MU03MDkuMzkzOTc4OSA3OTMuMTk0MzgyMDRjLTk5LjcyMTU2MjU2LTgwLjA0MzItMTQ4LjExMzEyOTIxLTEwNi40MDc1OTM4MS0xNjguMDk5NDE5MjgtMTA1LjI2OTc4MDk4LTE4LjY4Mjc3NjM0IDEuMTM3ODEyODQtMTUuMzE2Mjg2NDEgMjIuOTUwOTU1MzMtMTEuMjE1MTg5MTcgMzcuMTc2Mzc3NDcgNC4yOTE2NTMyOCAxNC4wMzYyNDY5NyA5LjkxMDI5NDU4IDIzLjcwOTAzNjk0IDE3Ljc1NzYxMzAxIDM2LjAzODU2NDY1IDUuNDA3MzcyNjYgOC4xNTY2MjY3NCA5LjE1MzU5MzgyIDIwLjI5NTU5ODQyLTUuNDI4MDg1MjkgMjkuMzk5NDgxOTYtMzIuMTI2NjQyNTkgMjAuMjk1NTk4NDItODcuOTYyMzIyMTEtNi44MjgyNTc4Ny05MC41NjkzNDk1OS04LjE1NTI0NTkxLTY1LjAxMTM2Njc4LTM5LjA3MzY1Mjc3LTExOS4zNzc4MzE2Ny05MC42NjYwMDg0NC0xNTcuNjY4NTQ3NzEtMTYxLjIyNDIxMjgyLTM2Ljk4NTgyMTQ1LTY3LjkwNDIyODMyLTU4LjQ0MjcwNy0xNDAuNzM5NDM5MjItNjEuOTk5NzUyOTYtMjE4LjUwNTYzMjY2LTAuOTQ4NjM3NjQtMTguNzc4MDU0MzUgNC40ODA4Mjg0Ny0yNS40MTcxMzcwMiAyMi43NjE3ODAxNC0yOC44MzE5NTY0YTIyMC40OTY4MDUxNSAyMjAuNDk2ODA1MTUgMCAwIDEgNzMuMDQ3ODYwNC0xLjg5NTg5NDQ0YzEwMS44MDkzOTM4OCAxNS4xNzU0NDA2NSAxODguNDkwMjk1NzEgNjEuNjQ0ODc2ODUgMjYxLjEzNDk1MDU1IDEzNS4yMzk1NTAyMSA0MS40NjgwMzA3NiA0MS45MTY4MDQwMiA3Mi44MzUyMTA5IDkxLjk5MTYxNTYzIDEwNS4xNzQ1MDI5NiAxNDAuOTI4NjE0NCAzNC4zNTUzMTk2NyA1MS45NjkzMjUyMyA3MS4zNDI1MjE5NyAxMDEuNDc1MjMwNCAxMTguNDA1NzE5NzUgMTQyLjA2NTA0NjM4IDE2LjYxOTgwMDE0IDE0LjIyNTQyMjE3IDI5Ljg3MzExMDM3IDI1LjAzNzQwNTgxIDQyLjU4MDk4ODQ0IDMzLjAwMzQ3NjUyLTM4LjI5MDcxNjAyIDQuMzYzNDU3LTEwMi4xODYzNjM0MiA1LjMxMDcxMzgtMTQ1Ljg4MzA3MTI1LTI5Ljk2ODM4ODM4bTQ3LjgyMTI3OTM4LTMxMy45MTIwNjc2NmMwLTguMzQ1ODAxOTMgNi41NDUxODU1LTE0Ljk4NDg4NDYyIDE0Ljc3MDg1NDI3LTE0Ljk4NDg4NDYycTIuNzk3NTgzNTEgMC4wNDgzMjk0MiA1LjAyNjI2MDYxIDAuOTQ4NjM3NjVhMTQuODY2MTMyMyAxNC44NjYxMzIzIDAgMCAxIDkuNTMxOTQ0MjEgMTQuMDM2MjQ2OTcgMTQuNzk0MzI4NTggMTQuNzk0MzI4NTggMCAwIDEtMTQuNzQ3Mzc5OTkgMTQuOTg0ODg0NjEgMTQuNjI4NjI3NjggMTQuNjI4NjI3NjggMCAwIDEtMTQuNTgxNjc5MS0xNC45ODQ4ODQ2MW0xNDguNDkyODYwNDMgNzcuNzY2MTkzNDZjLTkuNTA4NDY5OTEgMy45ODM3MjU3Ny0xOS4wMzkwMzMyNyA3LjM5ODU0NTEyLTI4LjIxNDcyMDUzIDcuNzc2ODk1NTItMTQuMTc4NDczNTcgMC43NTk0NjI0NS0yOS42ODM5MzUxOC01LjEyMDE1Nzc3LTM4LjA3NjY4NTcxLTEyLjMyODE0Njg3LTEzLjA4NzYwOTMyLTExLjE5MTcxNDg3LTIyLjQzMDM3ODMzLTE3LjQ1MTA2NjMxLTI2LjM0MjMwMDM3LTM2Ljk4NzIwMjI4LTEuNjgzMjQ0OTYtOC4zNDU4MDE5My0wLjc1OTQ2MjQ1LTIxLjI0Mjg1NTIyIDAuNzM1OTg4MTYtMjguNjQwMDE5NTEgMy4zNjY0ODk5Mi0xNS45MzM1MjIyNi0wLjM3OTczMTIzLTI2LjE3NTIxODYzLTExLjM4MDg5MDA3LTM1LjQ2OTY1ODIyLTguOTYxNjU2OTUtNy41ODc3MjAzMy0yMC4zNjc0MDIxMy05LjY3NDE3MDgxLTMyLjg4NDcyNDItOS42NzQxNzA4MS00LjY3MTM4NDUgMC04Ljk2MTY1Njk1LTIuMDg1MDY5NjUtMTIuMTM4OTcxNjgtMy43OTMxNjk3NGExMi40NDY4OTkxOCAxMi40NDY4OTkxOCAwIDAgMS01LjQwNTk5MTgxLTE3LjQ0OTY4NTQ4YzEuMzAzNTEzNzQtMi42NTUzNTY5MSA3LjY1ODE0MzItOS4xMDUyNjQzOSA5LjE1MjIxMjk2LTEwLjI0MzA3NzIyIDE2Ljk5ODE1MDU0LTkuODYzMzQ2MDEgMzYuNjA2MDkwMjItNi42Mzc3MDE4MyA1NC43MTk5NjAxMyAwLjc1OTQ2MjQ1IDE2LjgxMDM1NjE4IDcuMDE3NDMzMDcgMjkuNDk0NzU5OTggMTkuOTE1ODY3MTkgNDcuODIyNjYwMjQgMzguMTI1MDE1MTEgMTguNjgyNzc2MzQgMjIuMDAyMzE3NjcgMjIuMDQ5MjY2MjUgMjguMDcyNDkzOTMgMzIuNjcwNjkzODYgNDQuNTczNTQxNzkgOC40MTc2MDU2NSAxMi44OTcwNTMzIDE2LjA3NTc0ODg2IDI2LjE3NTIxODYzIDIxLjI5MjU2NTQ5IDQxLjM0Nzg5NzU5IDMuMTk5NDA4MTggOS40ODQ5OTU2MS0wLjkyNTE2MzM1IDE3LjI2MDUxMDI4LTExLjk0OTc5NjQ3IDIyLjAwMjMxNzY3IiBmaWxsPSIjNEQ2QkZFIiBwLWlkPSI4Njk4Ij48L3BhdGg+PC9zdmc+",
+      "icon_monochrome": true,
       "license": "",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "requires_sakubot": "",
       "page_mode": "none",
       "web": {
@@ -102,17 +103,16 @@
       "id": "deepseek_balance",
       "publisher": "sakulin2025",
       "package_id": "deepseek_balance@sakulin2025",
-      "source_hash": "2b299dae360934693bbfbf81c781371325c0e8fc116340dc1082313578a8617f",
+      "source_hash": "61d1e169eff4634d63c53e118508fed48bc898444a3f85bbd4893ca32188e998",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.deepseek_balance-v2.1.0-r1/sakulin2025.deepseek_balance-v2.1.0-r1.zip",
-        "sha256": "9b30ca2c1b9dac1ed3c136dd32b2f5d3fbcc5f4804a2fa7e7bfbe30e421c62c1"
-      },
-      "icon_monochrome": true
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.deepseek_balance-v2.1.1-r1/sakulin2025.deepseek_balance-v2.1.1-r1.zip",
+        "sha256": "2e901324a31d6c866f200361c0057b1d5a32a827dfa4eb30aef57903f530404d"
+      }
     },
     {
       "name": "Home Assistant",
-      "summary": "",
+      "summary": "连接到你的智能家居，输入凭据后，你无需手动配置，你的 Agent 询问你几个问题后即可开始使用！",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -123,8 +123,9 @@
       "tags": [],
       "icon": "plugins",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQxIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMjQwIDI0MSI+PHBhdGggZmlsbD0iI0YyRjRGOSIgZD0iTTI0MCAyMjQuODEzQzI0MCAyMzMuMDYzIDIzMy4yNSAyMzkuODEzIDIyNSAyMzkuODEzSDE1QzYuNzUgMjM5LjgxMyAwIDIzMy4wNjMgMCAyMjQuODEzVjEzNC44MTNDMCAxMjYuNTYzIDQuNzcgMTE1LjA0MyAxMC42MSAxMDkuMjAzTDEwOS4zOSAxMC40MjNDMTE1LjIyIDQuNTkzMDQgMTI0Ljc3IDQuNTkzMDQgMTMwLjYgMTAuNDIzTDIyOS4zOSAxMDkuMjEzQzIzNS4yMiAxMTUuMDQzIDI0MCAxMjYuNTczIDI0MCAxMzQuODIzVjIyNC44MjNWMjI0LjgxM1oiLz48cGF0aCBmaWxsPSIjMThCQ0YyIiBkPSJNMjI5LjM5IDEwOS4yMDNMMTMwLjYxIDEwLjQyM0MxMjQuNzggNC41OTMwNCAxMTUuMjMgNC41OTMwNCAxMDkuNCAxMC40MjNMMTAuNjEgMTA5LjIwM0M0Ljc4IDExNS4wMzMgMCAxMjYuNTYzIDAgMTM0LjgxM1YyMjQuODEzQzAgMjMzLjA2MyA2Ljc1IDIzOS44MTMgMTUgMjM5LjgxM0gxMDcuMjdMNjYuNjQgMTk5LjE4M0M2NC41NSAxOTkuOTAzIDYyLjMyIDIwMC4zMTMgNjAgMjAwLjMxM0M0OC43IDIwMC4zMTMgMzkuNSAxOTEuMTEzIDM5LjUgMTc5LjgxM0MzOS41IDE2OC41MTMgNDguNyAxNTkuMzEzIDYwIDE1OS4zMTNDNzEuMyAxNTkuMzEzIDgwLjUgMTY4LjUxMyA4MC41IDE3OS44MTNDODAuNSAxODIuMTQzIDgwLjA5IDE4NC4zNzMgNzkuMzcgMTg2LjQ2M0wxMTEgMjE4LjA5M1YxMDIuMjEzQzEwNC4yIDk4Ljg3MyA5OS41IDkxLjg5MyA5OS41IDgzLjgyM0M5OS41IDcyLjUyMyAxMDguNyA2My4zMjMgMTIwIDYzLjMyM0MxMzEuMyA2My4zMjMgMTQwLjUgNzIuNTIzIDE0MC41IDgzLjgyM0MxNDAuNSA5MS44OTMgMTM1LjggOTguODczIDEyOSAxMDIuMjEzVjE4My40ODNMMTYwLjQ2IDE1Mi4wMjNDMTU5Ljg0IDE1MC4wNjMgMTU5LjUgMTQ3Ljk4MyAxNTkuNSAxNDUuODIzQzE1OS41IDEzNC41MjMgMTY4LjcgMTI1LjMyMyAxODAgMTI1LjMyM0MxOTEuMyAxMjUuMzIzIDIwMC41IDEzNC41MjMgMjAwLjUgMTQ1LjgyM0MyMDAuNSAxNTcuMTIzIDE5MS4zIDE2Ni4zMjMgMTgwIDE2Ni4zMjNDMTc3LjUgMTY2LjMyMyAxNzUuMTIgMTY1Ljg1MyAxNzIuOTEgMTY1LjAzM0wxMjkgMjA4Ljk0M1YyMzkuODIzSDIyNUMyMzMuMjUgMjM5LjgyMyAyNDAgMjMzLjA3MyAyNDAgMjI0LjgyM1YxMzQuODIzQzI0MCAxMjYuNTczIDIzNS4yMyAxMTUuMDUzIDIyOS4zOSAxMDkuMjEzVjEwOS4yMDNaIi8+PC9zdmc+Cg==",
+      "icon_background": "#F7F6F2",
       "license": "",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -139,17 +140,16 @@
       "id": "ha_control",
       "publisher": "sakulin2025",
       "package_id": "ha_control@sakulin2025",
-      "source_hash": "c0508a108c019ed063cd8d4c6d031370e2775da99109e28620fe45321d77d828",
+      "source_hash": "515ea5349fb61ab2f23b6c810d64b0a7bbc2ad7629bbd07e0fec558c2523731e",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.ha_control-v1.2.0-r1/sakulin2025.ha_control-v1.2.0-r1.zip",
-        "sha256": "7c3ef05d30526e7fd1bb68f04434b41bb19ce80e03e1111f506c3a643108c456"
-      },
-      "icon_background": "#F7F6F2"
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.ha_control-v1.2.1-r1/sakulin2025.ha_control-v1.2.1-r1.zip",
+        "sha256": "6a5e2e10159c281418e8a728160e8784d3cf0b57ffba9e337c11b58815cae3a6"
+      }
     },
     {
       "name": "Mattermost",
-      "summary": "Mattermost 是预装第三方插件，默认关闭。启用后由框架按当前运行时 ID 管理配置、数据和事件源。",
+      "summary": "连接到你本地部署的团队聊天平台 Mattermost ，提供会话源并让你的 Agent 运营你提供给 TA 的聊天工具",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -160,8 +160,9 @@
       "tags": [],
       "icon": "connection",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB0PSIxNzk4NzI0NDA1ODM3IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9Ijk0MDYiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PHBhdGggZD0iTTUxNS40NTAyMDEgMC4wMTE1MkMzMDAuNzExMjg0LTEuNDM5MTMgOTkuNzk2MjExIDEzMy4zNDMzNTMgMjcuMTc4MzYxIDM0Ny44Njg5NGMtOTAuNjY1NjQ3IDI2Ny43NzI5ODggNTIuOTA2MDcxIDU1OC4zMjk3MTkgMzIwLjY3OTA1OSA2NDguOTUyNjk5IDI2Ny43NzI5ODggOTAuNjY1NjQ3IDU1OC4zMjk3MTktNTIuOTA2MDcxIDY0OC45NTI2OTktMzIwLjY3OTA1OSA3My42ODQ1MDQtMjE3LjU5NzU1Mi03LjMzODU4NC00NTAuMjEzNjAyLTE4My45MzM5MzEtNTc4LjQyNTQ5M2w1LjM3NTk0IDEwOC42NzA3NzhjODguMTA1Njc1IDk3LjM2NDIzOCAxMjIuODc4NjE4IDIzNS4xNzYwMjEgNzkuMDE3Nzc4IDM2NC43NTMyMy02NS40NDk5MyAxOTMuMzYzMTU4LTI4MS4zNDA4MzUgMjk1LjAzNjY4MS00ODIuMTI3OTEgMjI3LjAyNjc3OS0yMDAuODcyNDA3LTY3Ljk2NzIzNS0zMTAuNjA5ODM5LTI3OS44NDc1MTgtMjQ1LjExNzI0Mi00NzMuMjUzMzQzIDQzLjk4ODgzOC0xMjkuOTYxMjA1IDE1NS45NDQ5MTItMjE4LjQ5MzU0MiAyODUuNjA3NDUzLTI0MS45MTcyNzhsNzAuMDU3ODc5LTgyLjc3MjQwMkEyMDcuNzg0MzI5IDIwNy43ODQzMjkgMCAwIDAgNTE1LjQwNzUzNSAwLjAxMTUyeiBtMTUwLjUyNjMwNyA0Ni42NzY4MDhhMTIuMTE3MTk3IDEyLjExNzE5NyAwIDAgMC01LjI0Nzk0MSAxLjAyMzk4OWwtMC4xNzA2NjUgMC4wNDI2NjZhMTQuMDc5ODQyIDE0LjA3OTg0MiAwIDAgMC00LjY1MDYxNCAzLjAyOTI5OWMtNi4xODY1OTcgNi4wNTg1OTktMjguMDMxNjg1IDM1LjMyNzYwMy0yOC4wMzE2ODUgMzUuMzI3NjAzTDU4MC4yNjAxMzkgMTQ1LjA3NjU1NWwtNTUuNDY2MDQzIDY3LjYyNTkwNS05NS4yMzA5MjkgMTE4LjQ0MTMzNXMtNDMuNjkwMTc1IDU0LjUyNzM4Ny0zNC4wNDc2MTcgMTIxLjY0MTI5OGM5LjY0MjU1OCA2Ny4xNTY1NzggNTkuNTYxOTk3IDk5LjgzODg3NyA5OC4zMDI4OTUgMTEyLjk4MDA2MiAzOC42OTgyMzEgMTMuMDk4NTE5IDk4LjIxNzU2MiAxNy40MDc4MDQgMTQ2LjY4NjM0OS0zMC4wMzY5OTUgNDguNDI2MTIyLTQ3LjQ0NDggNDYuODQ3NDczLTExNy4zMzIwMTMgNDYuODQ3NDczLTExNy4zMzIwMTRsLTMuNzExOTU4LTE1MS44OTE2MjQtMi45ODY2MzMtODcuNDY1NjgzLTIuMDA1MzExLTc1LjczMjQ4MXMwLjQyNjY2Mi0zNi41MjIyNTYtMC44NTMzMjQtNDUuMDk4MTZhMTQuMDc5ODQyIDE0LjA3OTg0MiAwIDAgMC0xLjQ5MzMxNi00LjU2NTI4MWwtMC4yNTU5OTctMC41MTE5OTUtMC4yOTg2NjMtMC40NjkzMjhhMTEuODE4NTM0IDExLjgxODUzNCAwIDAgMC05Ljc3MDU1Ny01Ljk3MzI2NnoiIHAtaWQ9Ijk0MDciPjwvcGF0aD48L3N2Zz4=",
+      "icon_monochrome": true,
       "license": "",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -174,17 +175,16 @@
       "id": "mattermost",
       "publisher": "sakulin2025",
       "package_id": "mattermost@sakulin2025",
-      "source_hash": "84cb25543136bd9589003b1d4b1aef41f676c8d73a0c2c4a900f56786a6c55b1",
+      "source_hash": "2eb25739fb0176f3ed2040814013bb3ff4d927aa61e4a45583f51a6f63c6d3e3",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.mattermost-v2.1.0-r1/sakulin2025.mattermost-v2.1.0-r1.zip",
-        "sha256": "b54526f21a642d52226f2c96a3bca7756d9ff7e9514b8286d110e9e8a0f0532e"
-      },
-      "icon_monochrome": true
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.mattermost-v2.1.1-r1/sakulin2025.mattermost-v2.1.1-r1.zip",
+        "sha256": "5447c4fce9a02b441e668daf5f1bdc656590bf3e446519f247489d4bb5682c86"
+      }
     },
     {
       "name": "MiMo 音频",
-      "summary": "MiMo provider settings, speech adapters and private voice references.",
+      "summary": "实现基于小米 MiMo 的语音合成和音色定制，你可以请你的 Agent 协助你完成属于 TA 的专属音色定制",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -195,8 +195,9 @@
       "tags": [],
       "icon": "plugins",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB0PSIxNzk4NzgwNjUzMzY0IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjEwMjM5IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiPjxwYXRoIGQ9Ik0yOS43NiA2NDguNTEyYTIxLjY5NiAyMS42OTYgMCAwIDEtMjEuNjMyLTIxLjY5NnYtMTI5LjA1NmEyMS43MjggMjEuNzI4IDAgMCAxIDQzLjQyNCAwdjEyOS4wNTZhMjEuNzI4IDIxLjcyOCAwIDAgMS0yMS43NiAyMS42OTZ6TTI2Mi4xNDQgNjQ4LjUxMmEyMS43NiAyMS43NiAwIDAgMS0yMS43MjgtMjEuNjY0di0xNzEuNTJsLTc4Ljg4IDgxLjQ3MmEyMS43OTIgMjEuNzkyIDAgMCAxLTMxLjM2LTMwLjI0bDExNi4zODQtMTE5LjgwOGEyMS42NjQgMjEuNjY0IDAgMCAxIDM3LjI4IDE1LjEwNHYyMjQuOTZhMjEuNjk2IDIxLjY5NiAwIDAgMS0yMS42OTYgMjEuNjk2eiIgZmlsbD0iIzFGMjMyOSIgcC1pZD0iMTAyNDAiPjwvcGF0aD48cGF0aCBkPSJNMTQ1LjkyIDU0My4xNjhhMjEuNzkyIDIxLjc5MiAwIDAgMS0xNS41Mi02LjM2OEwxNC4yNCA0MTYuOTZhMjEuNjk2IDIxLjY5NiAwIDAgMSAzMS4xMzYtMzAuMjA4bDExNi4xNiAxMTkuNTg0YTIxLjc2IDIxLjc2IDAgMCAxLTE1LjU4NCAzNi44ek00NDguODk2IDY0OC41MTJhMjEuNjk2IDIxLjY5NiAwIDAgMS0yMS42OTYtMjEuNjY0di0xMjkuMDg4YTIxLjcyOCAyMS43MjggMCAwIDEgNDMuMzkyIDB2MTI5LjA4OGEyMS42OTYgMjEuNjk2IDAgMCAxLTIxLjY5NiAyMS42NjR6TTY4MS4yMTYgNjQ4LjU0NGEyMS43MjggMjEuNzI4IDAgMCAxLTIxLjY2NC0yMS42OTZ2LTE3MS41MmwtNzguODggODEuNTA0YTIxLjY5NiAyMS42OTYgMCAxIDEtMzEuMTY4LTMwLjI3MmwxMTYuMTYtMTE5LjgwOGEyMS42MzIgMjEuNjMyIDAgMCAxIDMzLjM3NiAzLjEwNGMyLjQzMiAzLjUyIDMuNzEyIDcuNzQ0IDMuNzQ0IDEyLjAzMnYyMjQuOTZhMjEuNzYgMjEuNzYgMCAwIDEtMjEuNTY4IDIxLjY5NnoiIGZpbGw9IiMxRjIzMjkiIHAtaWQ9IjEwMjQxIj48L3BhdGg+PHBhdGggZD0iTTU2NS4wNTYgNTQzLjE2OGEyMS44MjQgMjEuODI0IDAgMCAxLTE1LjU1Mi02LjM2OGwtMTE2LjE2LTExOS44NGEyMS42OTYgMjEuNjk2IDAgMSAxIDMxLjEwNC0zMC4yMDhsMTE2LjIyNCAxMTkuNTg0YTIxLjYgMjEuNiAwIDAgMSA0LjM4NCAyMy41NTIgMjEuNjY0IDIxLjY2NCAwIDAgMS0yMCAxMy4yOHpNMzU1LjUyIDY0OC41MTJhMjEuNjk2IDIxLjY5NiAwIDAgMS0yMS42OTYtMjEuNjY0di0yMjQuOTkyYTIxLjY5NiAyMS42OTYgMCAxIDEgNDMuMzYgMHYyMjQuOTZhMjEuNzYgMjEuNzYgMCAwIDEtMjEuNjY0IDIxLjY5NnpNODc3LjU2OCA2NDguMjI0YTEzNi4yMjQgMTM2LjIyNCAwIDAgMS0xMzYuNzY4LTEzNC4wMTYgMTM2LjQxNiAxMzYuNDE2IDAgMCAxIDE2LjgzMi02Ny45MzYgMjEuNzI4IDIxLjcyOCAwIDAgMSAzOC4wMTYgMjAuODk2IDkzLjAyNCA5My4wMjQgMCAwIDAgMTI2LjMwNCAxMjYuMzM2IDIxLjY5NiAyMS42OTYgMCAwIDEgMjAuOTI4IDM4LjAxNiAxMzUuNDU2IDEzNS40NTYgMCAwIDEtNjUuMzEyIDE2LjcwNHpNOTc3LjY5NiA1ODguODk2YTIxLjY5NiAyMS42OTYgMCAwIDEtMTkuMDQtMzIuMjI0IDkzLjAyNCA5My4wMjQgMCAwIDAtMTI2LjMwNC0xMjYuMzM2IDIxLjc2IDIxLjc2IDAgMCAxLTI5Ljk4NC04LjI1NiAyMS41MzYgMjEuNTM2IDAgMCAxIDIuMzY4LTI0LjM4NCAyMS42OTYgMjEuNjk2IDAgMCAxIDYuNzItNS4zNzYgMTM2LjQ0OCAxMzYuNDQ4IDAgMCAxIDE4NS4yNDggMTg1LjIxNiAyMS42OTYgMjEuNjk2IDAgMCAxLTE5LjAwOCAxMS4zNnoiIGZpbGw9IiMxRjIzMjkiIHAtaWQ9IjEwMjQyIj48L3BhdGg+PC9zdmc+",
+      "icon_monochrome": true,
       "license": "",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -209,28 +210,27 @@
       "id": "mimo_audio",
       "publisher": "sakulin2025",
       "package_id": "mimo_audio@sakulin2025",
-      "source_hash": "c740c3fa401b4b3610b8d48edf5a9725450e8a6e69125c12d71d04d130801ced",
+      "source_hash": "f11ebf548deed348f381e18a59578af3275161dedf1d3ed3dd8bc39283917743",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.mimo_audio-v1.3.0-r1/sakulin2025.mimo_audio-v1.3.0-r1.zip",
-        "sha256": "51fcde882d88a49376a3336b6c5c7d6effcfd800e4f481979b50dd3f8eda3d2c"
-      },
-      "icon_monochrome": true
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.mimo_audio-v1.3.1-r1/sakulin2025.mimo_audio-v1.3.1-r1.zip",
+        "sha256": "5dc44cb14786329728119cfe6119c6fe537739250815470ad641259eddc4aa41"
+      }
     },
     {
       "name": "我的世界服务器状态",
-      "summary": "查询 Minecraft 服务器状态和在线人数。",
+      "summary": "监视你关注的 Minecraft 服务器状态，当发生在线人数变动等事件时，让 Agent 提醒你",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
         "url": "https://github.com/sakulin2025"
       },
-      "homepage": "https://github.com/sakulin2025/sbp-minecraft_status",
+      "homepage": "https://github.com/sakulin2025/sakubot-marketplace/tree/main/plugins/sakulin2025/minecraft_status",
       "category": "media",
       "tags": [],
       "icon": "plugins",
       "license": "",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -245,16 +245,16 @@
       "id": "minecraft_status",
       "publisher": "sakulin2025",
       "package_id": "minecraft_status@sakulin2025",
-      "source_hash": "e6aadf9361e9caa8cb19ebc0d6a7c20c8c7a6a2f3241ab3d64efc1deca97c122",
+      "source_hash": "a516acd0227d412f882833a6549668f3cb0cf352df25680a70629de022204168",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.minecraft_status-v1.0.1-r1/sakulin2025.minecraft_status-v1.0.1-r1.zip",
-        "sha256": "11c3c09e9efa8e51c92fe2219485f5c71ad67734625a6ee9ae9658b85e54d3d6"
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.minecraft_status-v1.0.2-r1/sakulin2025.minecraft_status-v1.0.2-r1.zip",
+        "sha256": "681a55014074c859931e6d3a8f9ebed464b693f3c052f4aacfef57b93c5b8f30"
       }
     },
     {
       "name": "QQ",
-      "summary": "",
+      "summary": "连接到你的 NapCat 或 SlowLuma 实例，提供会话源并让你的 Agent 运营你提供给 TA 的聊天工具",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -265,8 +265,9 @@
       "tags": [],
       "icon": "connection",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB0PSIxNzk4NzI0NDI3OTA2IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjExOTA5IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiPjxwYXRoIGQ9Ik04MjQuOCA2MTMuMmMtMTYtNTEuNC0zNC40LTk0LjYtNjIuNy0xNjUuM0M3NjYuNSAyNjIuMiA2ODkuMyAxMTIgNTExLjUgMTEyIDMzMS43IDExMiAyNTYuMiAyNjUuMiAyNjEgNDQ3LjljLTI4LjQgNzAuOC00Ni43IDExMy43LTYyLjcgMTY1LjMtMzQgMTA5LjUtMjMgMTU0LjgtMTQuNiAxNTUuOCAxOCAyLjIgNzAuMS04Mi40IDcwLjEtODIuNCAwIDQ5IDI1LjIgMTEyLjkgNzkuOCAxNTktMjYuNCA4LjEtODUuNyAyOS45LTcxLjYgNTMuOCAxMS40IDE5LjMgMTk2LjIgMTIuMyAyNDkuNSA2LjMgNTMuMyA2IDIzOC4xIDEzIDI0OS41LTYuMyAxNC4xLTIzLjgtNDUuMy00NS43LTcxLjYtNTMuOCA1NC42LTQ2LjIgNzkuOC0xMTAuMSA3OS44LTE1OSAwIDAgNTIuMSA4NC42IDcwLjEgODIuNCA4LjUtMS4xIDE5LjUtNDYuNC0xNC41LTE1NS44eiIgcC1pZD0iMTE5MTAiPjwvcGF0aD48L3N2Zz4=",
+      "icon_monochrome": true,
       "license": "",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -279,17 +280,16 @@
       "id": "qq",
       "publisher": "sakulin2025",
       "package_id": "qq@sakulin2025",
-      "source_hash": "35dd9e0cc85a5bfd5ccc21946820d80246ddf2af86387b6d922ecbe459c613bd",
+      "source_hash": "37963a8b345b5f639c255c8622c3848e696f80ee2293b7e46c1f7a0d6f21e297",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.qq-v1.1.0-r1/sakulin2025.qq-v1.1.0-r1.zip",
-        "sha256": "6f13bb267cb43a2ff38df81db3076000a4a8b8407619bdebb35c7c0c5daeb169"
-      },
-      "icon_monochrome": true
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.qq-v1.1.1-r1/sakulin2025.qq-v1.1.1-r1.zip",
+        "sha256": "a8be567c264196e392bc6e93a3f7e2d4af7e22b0dc01be0942ea44cf2df2a5a9"
+      }
     },
     {
       "name": "和风天气",
-      "summary": "",
+      "summary": "使用 和风天气 开发者接口，让你的 Agent 获得感知天气的能力",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -300,8 +300,9 @@
       "tags": [],
       "icon": "plugins",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB0PSIxNzk4NzI0NjEyNjUzIiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwOTMgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjE0NDU4IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjIxMy40NzY1NjI1IiBoZWlnaHQ9IjIwMCI+PHBhdGggZD0iTTEwMTkuNTkyOTQzIDczMi41MTcwNzNjLTYxLjkxNDUyMyA1NC42MTAzODQtOTcuODg5MTE0IDkyLjgzNzY1My0xNzguNTc1OTU3IDExMS41NDE3MWE0ODguNjI2NDE0IDQ4OC42MjY0MTQgMCAwIDAgNDguODA4MDMxLTY1MC40Nzc5NEE0OTYuMjcxODY4IDQ5Ni4yNzE4NjggMCAwIDAgNTkxLjE3NDQ3NyA5LjI3MDc5NWE0OTkuMjA3MTc2IDQ5OS4yMDcxNzYgMCAwIDAtMzQ2Ljc3NTk0IDU4LjU2OTYzOEE0OTIuMzEyNjE1IDQ5Mi4zMTI2MTUgMCAwIDAgMjQuMTgyMTYyIDMzOS44Njg0MWE0ODcuNjcwNzMyIDQ4Ny42NzA3MzIgMCAwIDAgMTcuMjcwNTM0IDM0OC40MTQyNTIgNDkzLjQ3MzA4NiA0OTMuNDczMDg2IDAgMCAwIDI0Ni4wMTk3ODEgMjQ5LjI5NjQwNWMxMTAuMDM5OTI1IDUwLjUxNDYwNiAyMzQuODI0NjUzIDU5LjI1MjI2NyAzNTAuODcxNzIgMjQuNjQyOTM2YTUzNi44MjAwNzggNTM2LjgyMDA3OCAwIDAgMCAyOTYuNTM0Mzg3LTU4Ljk3OTIxNWM3Ni44NjQxMTYtNDAuMjA2ODk1IDEwOC40MDE2MTMtOTkuNjYzOTUxIDE1Ny4zNDYxNy0xNzAuNjU3NDUyaC03Mi42MzE4MTF6TTQ0NC40MDkwNjkgOTExLjUwMjYwOGEzOTIuMDM0Mjk3IDM5Mi4wMzQyOTcgMCAwIDEtMjQyLjMzMzU4LTExNS4zNjQ0MzcgMzg1LjEzOTczNiAzODUuMTM5NzM2IDAgMCAxLTM1LjE1NTQzNS00OTkuNDgwMjI4IDM5MC45NDIwODkgMzkwLjk0MjA4OSAwIDAgMSAyMjMuOTAyNTc2LTE0Ny41ODQ1NjQgMzkzLjY3MjYwOCAzOTMuNjcyNjA4IDAgMCAxIDI2Ny4wNDQ3NzkgMzAuNzE4MzQyIDM4OC44MjU5MzcgMzg4LjgyNTkzNyAwIDAgMSAxODMuNzYzOTQ0IDE5NC42MTc3NTcgMzg0LjE4NDA1NCAzODQuMTg0MDU0IDAgMCAxIDEzLjQ0NzgwNyAyNjYuMjI1NjI0IDM4Ny44NzAyNTUgMzg3Ljg3MDI1NSAwIDAgMS0xNjMuMTQ4NTIzIDIxMS45NTY1NTQgNDc4LjE4MjE3OCA0NzguMTgyMTc4IDAgMCAxLTczLjA0MTM4OS05Ljk2NjM5NUM1MzAuMDEwODQ3IDgyMi42MjQyMDggNDUyLjYwMDYyNyA3NjYuNjQ4NTY0IDM5Ny45OTAyNDMgNzAyLjI3NjU3M2MtMC4xMzY1MjYgMC0wLjIwNDc4OS0wLjIwNDc4OS0wLjI3MzA1Mi0wLjI3MzA1MmEyMTguNDQxNTM3IDIxOC40NDE1MzcgMCAwIDEtNDcuNzg0MDg2LTEzMS42NzkyODkgMTUzLjg2NDc1OCAxNTMuODY0NzU4IDAgMCAxIDM3LjQwODExMy0xMDMuNTU0OTQyIDE2OC44MTQzNTEgMTY4LjgxNDM1MSAwIDAgMSAxMzAuMzgyMjkzLTYwLjc1NDA1MmMxMy41MTYwNyAwIDI3LjAzMjE0IDEuNTcwMDQ5IDQwLjI3NTE1OCA0Ljc3ODQwOCA1LjUyOTMwMSAxLjE2MDQ3MSAxMC45OTAzNCAyLjczMDUxOSAxNi4zODMxMTUgNC43Nzg0MDkgMjIuMjUzNzMyIDkuNTU2ODE3IDQxLjA5NDMxNCAyNS43MzUxNDQgNTMuNDQ5OTE0IDQ2LjU1NTM1MyAyNy4zMDUxOTIgNDUuOTQwOTg2IDE0LjEzMDQzNyAxMDUuMTI0OTktMzAuMDM1NzExIDEzNS4xNjA3MDFhMTAzLjAwODgzOCAxMDMuMDA4ODM4IDAgMCAxLTk1Ljc3Mjk2MiAxMS4wNTg2MDMgMTEuMzk5OTE4IDExLjM5OTkxOCAwIDEgMC0xNC4yNjY5NjMgMTYuMzgzMTE1YzIwLjc1MTk0NiAzMy45MjY3MDEgNTcuNjEzOTU2IDU0LjYxMDM4NCA5Ny4zNDMwMSA1NC42MTAzODVoMy4yNzY2MjNjMjguODA2OTc4LTEuNTcwMDQ5IDU2Ljg2MzA2My05LjU1NjgxNyA4Mi4xMjAzNjYtMjMuNDE0MjAzYTE4Ny41MTg0MDcgMTg3LjUxODQwNyAwIDAgMCA5OC4yOTg2OTItMTY1LjA1OTg4NiAxOTUuMzY4NjUgMTk1LjM2ODY1IDAgMCAwLTMyLjA4MzYwMS0xMDguMTk2ODI0IDIzOC4yMzc4MDIgMjM4LjIzNzgwMiAwIDAgMC00Ljk4MzE5OC02LjY4OTc3M2MtMS4zNjUyNi0xLjkxMTM2My0yLjg2NzA0NS0zLjc1NDQ2NC00LjM2ODgzLTUuNjY1ODI3bC0yLjQ1NzQ2OC0zLjA3MTgzNGMtNTMuOTI3NzU1LTcwLjMxMDg3LTEzOC43Nzg2MzktMTExLjU0MTcxLTIzNS41MDcyODItMTA4Ljc0MjkyOC04Ni42OTM5ODUgMi40NTc0NjctMTY0Ljk5MTYyNCAzNi4xNzkzOC0yMjAuMDExNTg2IDk0LjMzOTQzOWEyOTcuNDIxODA2IDI5Ny40MjE4MDYgMCAwIDAtNDkuNDIyMzk4IDM0MC42MzIyNzMgNTM0LjI5NDM0OCA1MzQuMjk0MzQ4IDAgMCAwIDIzNC44MjQ2NTMgMjE4Ljc4Mjg1MmwtMTAuMjM5NDQ4LTAuNjgyNjN6IiBwLWlkPSIxNDQ1OSI+PC9wYXRoPjwvc3ZnPg==",
+      "icon_monochrome": true,
       "license": "",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "requires_sakubot": "",
       "page_mode": "none",
       "web": {
@@ -313,17 +314,16 @@
       "id": "qweather",
       "publisher": "sakulin2025",
       "package_id": "qweather@sakulin2025",
-      "source_hash": "e91be0fcbb3e45c31fbfc2aec0a5e458dd1a894db38b5a6750b625c0381324b5",
+      "source_hash": "23504d054a9c39d5c4966a1492af942607f97f105a4c3d18280c3bb0b09ce27f",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.qweather-v1.1.0-r1/sakulin2025.qweather-v1.1.0-r1.zip",
-        "sha256": "26d3d4346a189d9b264af19d84d210c047ce08a56bcd6c87a061774fe7047b98"
-      },
-      "icon_monochrome": true
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.qweather-v1.1.1-r1/sakulin2025.qweather-v1.1.1-r1.zip",
+        "sha256": "cd8fc071aba8050b8efd6089f3fda5a4a2bbc7406ed8109ef8242d09fec70693"
+      }
     },
     {
       "name": "远程连接",
-      "summary": "访问设备时，Agent 必须先查询 ssh_mcp 或框架 mcp_servers，优先复用已配置、可用且能完成任务的 MCP 管道。使用 mcp_tools 显式加载后调用；没有适用的 MCP 管道时，可使用框架 Shell 和插件 SFTP。执行结果不明时先核实状态，不能改用 SSH 重复写操作。",
+      "summary": "让你的 Agent 通过 SSH 访问你的其他设备，还能直接与该设备上的 MCP 建立连接！",
       "author": {
         "name": "sakulin2025",
         "github": "sakulin2025",
@@ -334,8 +334,9 @@
       "tags": [],
       "icon": "plugins",
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDQiIGhlaWdodD0iNzA0IiB2aWV3Qm94PSIxOSA0MiA4OCA4OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYWt1Qm90ICRTU0giPgogIDx0aXRsZT5TYWt1Qm90ICRTU0g8L3RpdGxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0YWlsLWZhZGUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNjIiIHkxPSI5OCIgeDI9IjMyIiB5Mj0iODAiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjQ0ZDMUZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjQ0ZDMUZGIiBzdG9wLW9wYWNpdHk9IjAuNTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQ0ZDMUZGIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9InVybCgjdGFpbC1mYWRlKSIgZD0iTTMzLjcgODIuNwogICAgQzM1LjEgOTAuMSA0MS40IDk0LjMgNTAuMyA5NC4zCiAgICBDNjQuNSA5NC4zIDc2LjIgODQgOTEuMiA4NAogICAgQzk5LjQgODQgMTA0LjMgODguMyAxMDQuMyA5NC4xCiAgICBDMTA0LjMgMTA1LjQgODQuNCAxMTIuNSA2My41IDExMi41CiAgICBDMzguNCAxMTIuNSAyMi4xIDEwMS4zIDIyLjEgODYuNAogICAgQzIyLjEgNzguNCAyNS45IDcyLjkgMzAuNSA2OS4xCiAgICBDMzQgNjYuMyAzMi4zIDc1LjMgMzMuNyA4Mi43WiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik04Mi4xMzI5IDg1LjE3MTkKICAgIEM4NS4wNDU1IDg0LjQ1NDIgODguMDUgODQgOTEuMiA4NAogICAgQzk5LjQgODQgMTA0LjMgODguMyAxMDQuMyA5NC4xCiAgICBDMTA0LjMgMTAyLjY4OCA5Mi44MDU4IDEwOC44NTAxIDc4LjExMzkgMTExLjMxMzIKICAgIEM3NS44IDEwMy41IDc3LjUgOTEuNCA4Mi4xMzI5IDg1LjE3MTlaIi8+CiAgPGcgaWQ9InRlcm1pbmFsIiBhcmlhLWxhYmVsPSIkU1NIIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNSA2Nikgc2NhbGUoMikiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHBhaW50LW9yZGVyPSJzdHJva2UgZmlsbCI+CiAgICA8cGF0aCBkPSJNMyAtMS41SDVWMEg3VjFIOFYzSDZWMkg1VjVIN1Y2SDhWMTFIN1YxMkg1VjEzLjVIM1YxMkgxVjExSDBWOUgyVjEwSDNWN0gxVjZIMFYxSDFWMEgzWiBNMiAyVjVIMy41VjJaIE00LjUgN1YxMEg2VjdaIi8+CiAgICA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCkiIGQ9Ik0xIDBIN1YxSDhWM0g1LjVWMkgyLjVWNUg3VjZIOFYxMUg3VjEySDFWMTFIMFY5SDIuNVYxMEg1LjVWN0gxVjZIMFYxSDFaIi8+CiAgICA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMCkiIGQ9Ik0xIDBIN1YxSDhWM0g1LjVWMkgyLjVWNUg3VjZIOFYxMUg3VjEySDFWMTFIMFY5SDIuNVYxMEg1LjVWN0gxVjZIMFYxSDFaIi8+CiAgICA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMCkiIGQ9Ik0wIDBIMi41VjVINS41VjBIOFYxMkg1LjVWN0gyLjVWMTJIMFoiLz4KICA8L2c+Cjwvc3ZnPgo=",
+      "icon_background": "#5E4AC5",
       "license": "",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "requires_sakubot": "",
       "page_mode": "sdk",
       "web": {
@@ -351,13 +352,12 @@
       "id": "ssh_devices",
       "publisher": "sakulin2025",
       "package_id": "ssh_devices@sakulin2025",
-      "source_hash": "2a3a2f58838c5abf878d58fdb6f1577f527e89ce82517978681013754c5af576",
+      "source_hash": "5653077247f2d94776829c66695fff57b6515d333752ab9fcb8d40489f7886a8",
       "revision": 1,
       "artifact": {
-        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.ssh_devices-v1.4.0-r1/sakulin2025.ssh_devices-v1.4.0-r1.zip",
-        "sha256": "d3714dd2a5a65f856e1b0d5f15f63f674d695e2510a569360ccb1662bea64e1a"
-      },
-      "icon_background": "#5E4AC5"
+        "url": "https://github.com/sakulin2025/sakubot-marketplace/releases/download/sakulin2025.ssh_devices-v1.4.1-r1/sakulin2025.ssh_devices-v1.4.1-r1.zip",
+        "sha256": "554929c04d7ad51eecd7ac31f50ef72762ed545213cc608bd4c4d30d47333744"
+      }
     },
     {
       "name": "关键词回复",
