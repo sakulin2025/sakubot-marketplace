@@ -1,7 +1,8 @@
 {
   "name": "minecraft_status",
   "label": "我的世界服务器状态",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "summary": "监视你关注的 Minecraft 服务器状态，当发生在线人数变动等事件时，让 Agent 提醒你",
   "settings": {
     "fields": [
       {
@@ -32,11 +33,5 @@
         "required": true
       }
     ]
-  },
-  "category": "media",
-  "homepage": "https://github.com/sakulin2025/sbp-minecraft_status",
-  "summary": "查询 Minecraft 服务器状态和在线人数。",
-  "web": {
-    "build": "sdk"
   }
 }
