@@ -1,7 +1,8 @@
 {
+  "icon_monochrome": true,
   "name": "deepseek_balance",
   "label": "DeepSeek 余额查询",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "settings": {
     "fields": [
       {
@@ -35,11 +36,5 @@
         "placeholder": "留空查询全部 DeepSeek 官方供应商"
       }
     ]
-  },
-  "category": "other",
-  "homepage": "https://github.com/sakulin2025/sbp-deepseek_balance",
-  "summary": "查询 DeepSeek 账户余额，并在余额低于设定值时提醒。",
-  "web": {
-    "build": "none"
   }
 }

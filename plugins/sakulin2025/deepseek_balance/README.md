@@ -6,7 +6,7 @@
 
 ## 触发源
 
-`deepseek_balance@sakulin2025.balance_low.*`（余额跌至预警值）。绑定参数 `provider_id`、`currency` 均可留空匹配全部。
+`<运行时ID>.balance_low.*`（余额跌至预警值）。绑定参数 `provider_id`、`currency` 均可留空匹配全部。
 
 事件 data：`provider_id`、`provider_name`、`currency`、`previous_balance`、`balance`、`threshold`、`fetched_at`。金额为十进制字符串，不包含密钥。
 
@@ -27,7 +27,7 @@ async def main(ctx):
 
 ## 峰谷状态
 
-插件预置状态对象 `deepseek_pricing`（DeepSeek 计费时段，可选值peak=高峰、off_peak=空闲），并声明状态提供者 `deepseek_balance@sakulin2025.peak_periods`。峰谷以状态变动表达，不再生成日程；旧版订阅生成的日程会在加载时自动清理。订阅params为`{"state_id":"deepseek_pricing","holiday_policy":"statutory"}`；状态须事先定义可选值才能变动。源规则来自https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ ，快照2026-11-17；官方中国假日覆盖2026–2027。北京时间工作周周一至周五09–12、14–18高峰，排除法定假日，其他时段空闲；补班周末仍为空闲。statutory按法定日期字面口径，arrangement按整个放假区间。未知年份不推断，状态保持不变。
+插件预置状态对象 `deepseek_pricing`（DeepSeek 计费时段，可选值peak=高峰、off_peak=空闲），并声明状态提供者 `<运行时ID>.peak_periods`。峰谷以状态变动表达，不再生成日程；旧版订阅生成的日程会在加载时自动清理。订阅params为`{"state_id":"deepseek_pricing","holiday_policy":"statutory"}`；状态须事先定义可选值才能变动。源规则来自https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ ，快照2026-11-17；官方中国假日覆盖2026–2027。北京时间工作周周一至周五09–12、14–18高峰，排除法定假日，其他时段空闲；补班周末仍为空闲。statutory按法定日期字面口径，arrangement按整个放假区间。未知年份不推断，状态保持不变。
 
 状态切换发出 `calendar.state.changed.<calendar_id>.deepseek_pricing` 事件（value/previous/at/next_change），可绑定脚本或wake；前端“日历与日程 → 状态”可见当前值并手动切换。
 
@@ -35,7 +35,7 @@ async def main(ctx):
 
 ## 系统状态
 
-插件声明只读状态 `deepseek_balance@sakulin2025.pricing_period`（peak 高峰 / off_peak 空闲），由插件内部立即计算、定时续期并在边界更新，不需要日历订阅。未知覆盖期标为unknown；卸载标为unavailable。事件为 `states.changed.deepseek_balance@sakulin2025.pricing_period`。其他插件可用该状态作为运行条件。定价规则和查询工具沿用原实现。
+插件声明只读状态 `<运行时ID>.pricing_period`（peak 高峰 / off_peak 空闲），由插件内部立即计算、定时续期并在边界更新，不需要日历订阅。未知覆盖期标为unknown；卸载标为unavailable。事件为 `states.changed.<运行时ID>.pricing_period`。其他插件可用该状态作为运行条件。定价规则和查询工具沿用原实现。
 
 <!-- native-skills:start -->
 业务函数使用 `skill_search → skill_read → skill_tool(skill,func,args)`，直接执行，不需要工具加载。逐步交互工具以插件或 MCP 服务器为单位，通过 `tool_search → tool_load(type,id)` 整组加载。
