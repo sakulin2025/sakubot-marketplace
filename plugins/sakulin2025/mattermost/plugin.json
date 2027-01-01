@@ -2,6 +2,7 @@
   "icon_monochrome": true,
   "name": "mattermost",
   "label": "Mattermost",
-  "version": "2.1.0",
-  "icon": "connection"
+  "version": "2.1.1",
+  "icon": "connection",
+  "summary": "连接到你本地部署的团队聊天平台 Mattermost ，提供会话源并让你的 Agent 运营你提供给 TA 的聊天工具"
 }
