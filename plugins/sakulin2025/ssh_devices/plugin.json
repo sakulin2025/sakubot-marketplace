@@ -1,11 +1,6 @@
 {
   "name": "ssh_devices",
-  "label": "SSH 设备",
-  "version": "1.3.0",
-  "category": "integration",
-  "homepage": "https://github.com/sakulin2025/sbp-ssh_devices",
-  "summary": "管理 SSH 设备，提供远程命令工作区与 SFTP 文件传输。",
-  "web": {
-    "build": "sdk"
-  }
+  "label": "远程连接",
+  "version": "1.4.0",
+  "icon_background": "#5E4AC5"
 }

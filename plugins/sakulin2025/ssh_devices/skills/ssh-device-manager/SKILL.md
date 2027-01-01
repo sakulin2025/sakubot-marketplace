@@ -9,7 +9,7 @@ functions: {"ssh_device": {"backend": "ssh_device", "timeout": 120}, "ssh_file":
 <!-- skill-execution:start -->
 ## 调用方式
 
-先阅读本技能的流程与限制，再直接使用 `skill_tool(skill="ssh_devices@sakulin2025.ssh-device-manager", func="函数名", args={...})`。
+先阅读本技能的流程与限制，再直接使用 `skill_tool(skill="{{plugin_id}}.ssh-device-manager", func="函数名", args={...})`。
 `skill_read` 的 `functions` 给出当前函数、参数和可用状态；本文中的原方法名对应同名技能函数。
 技能函数独立于模型工具，不需要 `tool_load`，也不逐个暴露为模型工具。
 结果在 `result` 中；大结果返回 `result_path`。写操作结果未知时先查状态，不自动重放。
@@ -52,7 +52,7 @@ GUI 程序需要目标用户桌面：macOS 首次在桌面给实际 CuaDriver ap
 
 ## 在 SSH 工作空间执行
 
-1. 调用 `workspace_list_sources` 取得设备的 `workspace_id`，格式为 `ssh_devices:<设备 ID>`。
+1. 调用 `workspace_list_sources` 取得设备的 `workspace_id`，格式为 `{{plugin_id}}:<设备 ID>`。
 2. 调用 `workspace_switch(workspace_id=...)` 设置本轮默认目标，或者只给一次 `workspace_shell` 调用传入 `workspace_id`。
 3. 用 `workspace_shell(command=..., description=..., cwd=...)` 执行。Windows 使用 PowerShell，Linux/macOS 使用 POSIX sh。每次执行有独立进程，`cwd` 相对于远端用户主目录。通过 `wait_seconds=0` 启动多条独立后台任务，用任务 ID 查看和停止。
 4. 如果返回 `remote_state=unknown`，先核实远端状态，再决定是否重新执行。切回本地容器使用 `workspace_switch(workspace_id="local")`。

@@ -150,7 +150,7 @@ class MCPSources:
         self.plugin.manage_mcp_sources(entries)
 
     def find(self, reference):
-        if isinstance(reference, str) and reference.startswith(self.plugin.id + ':'):
+        if isinstance(reference, str) and ':' in reference and reference.partition(':')[0] == self.plugin.id:
             reference = reference.split(':', 1)[1]
         return self.client.find({row['id']: row for row in self.rows}, reference, 'MCP 连接', 'name')
 
@@ -162,7 +162,7 @@ class MCPSources:
             for key in ('env_json', 'headers_json'):
                 row[key] = ''
                 row[key + '_configured'] = source[key] not in ('', '{}')
-            row['source_id'] = self.plugin.id + ':' + source['id']
+            row['source_id'] = self.plugin.resource_id(source['id'])
             row['device'] = self.client.devices.get(source['device_id'], {}).get('name', '设备不存在')
             row['status'] = framework.get(row['source_id'], {}).get('status', '设备不存在' if source['device_id'] not in self.client.devices else '未就绪')
             state = framework.get(row['source_id'], {})
@@ -203,7 +203,7 @@ class MCPSources:
                     row['enabled'] = action != 'disconnect'
                     if action == 'reconnect':
                         row['revision'] = uuid.uuid4().hex
-                        reconnect = self.plugin.id + ':' + row['id']
+                        reconnect = self.plugin.resource_id(row['id'])
                     self.rows = [row if item is previous else item for item in self.rows]
                 else:
                     raise PluginError('action：仅支持 list/get/add/update/remove/connect/disconnect/reconnect')
@@ -215,7 +215,7 @@ class MCPSources:
             if reconnect:
                 self.plugin.runtime.mcp.retire(reconnect)
             if action == 'remove':
-                return {'removed': row['id'], 'source_id': self.plugin.id + ':' + row['id']}
+                return {'removed': row['id'], 'source_id': self.plugin.resource_id(row['id'])}
             return next(item for item in self.view() if item['id'] == row['id'])
 
     async def device_action(self, action, device='', details=None):
