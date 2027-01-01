@@ -1,7 +1,8 @@
 {
   "name": "alist_manage",
   "label": "AList",
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "summary": "让你的 Agent 访问并使用你部署的 Alist 私有云存储",
   "settings": {
     "fields": [
       {
