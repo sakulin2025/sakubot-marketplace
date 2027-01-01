@@ -1,7 +1,7 @@
 {
   "name": "ha_control",
   "label": "Home Assistant",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "settings": {
     "fields": [
       {
@@ -40,10 +40,5 @@
       ]
     }
   },
-  "category": "smart_home",
-  "homepage": "https://github.com/sakulin2025/sbp-ha_control",
-  "summary": "连接 Home Assistant，查询实体状态并控制智能家居设备。",
-  "web": {
-    "build": "sdk"
-  }
+  "icon_background": "#F7F6F2"
 }
