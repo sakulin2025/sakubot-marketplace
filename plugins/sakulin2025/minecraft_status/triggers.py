@@ -1,5 +1,5 @@
 """Server-scoped generic observations and state/player transition families."""
-from .event_docs import parameters, EVENT, ID_DESCRIPTION
+from .event_docs import EVENT, ID_DESCRIPTION
 from sakubot.plugin import object_schema
 
 FAMILIES = {
@@ -9,6 +9,16 @@ FAMILIES = {
     'players_decreased': '在线人数减少', 'players_joined': '服务器从无人到有人',
     'players_reached': '在线人数达到阈值', 'players_below': '在线人数跌破阈值',
 }
+
+
+def parameters(family):
+    fields = {'server_id': {'type': 'string', 'description': '服务器 ID，留空匹配全部服务器'}}
+    if family == 'observation':
+        fields['change'] = {'type': 'string', 'enum': ['observation', 'status', 'players'],
+                            'default': 'observation', 'description': '每次采样、状态变化或人数变化'}
+    elif family in ('players_reached', 'players_below'):
+        fields['threshold'] = {'type': 'integer', 'minimum': 1, 'default': 1, 'description': '在线人数阈值'}
+    return object_schema(fields)
 
 
 def register(plugin):
