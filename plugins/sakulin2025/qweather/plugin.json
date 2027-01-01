@@ -2,7 +2,8 @@
   "icon_monochrome": true,
   "name": "qweather",
   "label": "和风天气",
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "summary": "使用 和风天气 开发者接口，让你的 Agent 获得感知天气的能力",
   "settings": {
     "fields": [
       {
