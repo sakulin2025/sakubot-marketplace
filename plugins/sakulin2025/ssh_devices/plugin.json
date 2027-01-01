@@ -1,6 +1,7 @@
 {
   "name": "ssh_devices",
   "label": "远程连接",
-  "version": "1.4.0",
-  "icon_background": "#5E4AC5"
+  "version": "1.4.1",
+  "icon_background": "#5E4AC5",
+  "summary": "让你的 Agent 通过 SSH 访问你的其他设备，还能直接与该设备上的 MCP 建立连接！"
 }
