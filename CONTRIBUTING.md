@@ -71,8 +71,16 @@ scripts/sakubot-plugin publish /path/to/weather
 
 发布命令要求插件目录为干净的独立 Git 仓库根目录，使用 HEAD 源码快照。它会创建分支、按需 Fork 并发起 PR。自建市场请附加 `--market owner/repo`。更新已有插件时必须提高版本。
 
+## 协助更新他人插件
+
+贡献者可以向他人名下已上架的插件目录 `plugins/<原作者小写 GitHub 登录名>/<插件短 ID>/` 提交更新 PR（命令行可附加 `--publisher <原作者登录名>`）：
+
+1. **自动通知作者**：PR 创建或更新后，通知工作流会自动在 PR 中 `@原作者` 并标记 `awaiting-author-approval`，此时主校验处于阻塞状态。
+2. **作者确认回归主流程**：原作者审查变更后，在 PR 中对当前最新提交点击 **Approve**，校验工作流会自动重新运行，核验通过后继续执行版本号递增检查、包校验与 SDK 试编译，最终仍由市场维护者审核合并。
+3. **安全限制**：审批严格绑定当前最新提交（`HEAD` SHA），后续若有新提交需重新 Approve；跨作者 PR 仅允许更新已有插件，不允许代为新建插件、代为下架插件或修改 `plugins/root/`。
+
 ## 市场维护插件
 
-仓库管理员可以通过 PR 维护 `plugins/root/<市场缩写>_<插件短 ID>/`。例如 `sbp_devtool@root`。前缀由市场自行约定，发布后应保持稳定。管理员可用 `scripts/sakubot-plugin publish /path/to/plugin --market-owned` 投稿。PR 校验按投稿人账号检查管理权限，登录名恰好为 root 的普通用户也不能占用该目录。管理权限不允许替其他作者修改插件。
+仓库管理员可以通过 PR 维护 `plugins/root/<市场缩写>_<插件短 ID>/`。例如 `sbp_devtool@root`。前缀由市场自行约定，发布后应保持稳定。管理员可用 `scripts/sakubot-plugin publish /path/to/plugin --market-owned` 投稿。PR 校验按投稿人账号检查管理权限，登录名恰好为 root 的普通用户也不能占用该目录。管理权限不能绕过其他作者的确认流程。
 
-首次启用时先将工作流及校验脚本合入 main，再单独投稿插件。PR 使用基线版本的校验脚本。请将校验设为合并必需检查，并限制工作流和校验脚本的修改权限。
+首次启用时先将工作流及校验脚本合入 main，再单独投稿插件。PR 使用基线版本的校验脚本。请将 `Validate plugin source` 设为合并必需检查，并限制工作流和校验脚本的修改权限。

@@ -8,7 +8,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from validate_submission import ID_RE, RESERVED_IDS, inspect_package
+from validate_submission import GITHUB_USER_RE, ID_RE, RESERVED_IDS, inspect_package
 from packaging.version import Version
 
 
@@ -22,9 +22,14 @@ def main():
     parser.add_argument('path', type=Path, help='插件目录')
     parser.add_argument('--market', default='sakulin2025/sakubot-marketplace')
     parser.add_argument('--market-owned', action='store_true', help='管理员向 plugins/root 投稿')
+    parser.add_argument('--publisher', default='', help='代为更新他人名下已有插件时指定原作者 GitHub 登录名')
     args = parser.parse_args()
     if args.market_owned and args.action != 'publish':
         parser.error('--market-owned 仅适用于 publish')
+    if args.publisher and args.action != 'publish':
+        parser.error('--publisher 仅适用于 publish')
+    if args.market_owned and args.publisher:
+        parser.error('--market-owned 与 --publisher 不能同时使用')
     directory = args.path.resolve()
     if args.action == 'init':
         name = directory.name
@@ -38,7 +43,12 @@ def main():
         return
     publishing = args.action == 'publish'
     login = run('gh', 'api', 'user', '--jq', '.login').lower() if publishing else 'local'
-    owner = 'root' if args.market_owned else login
+    target_publisher = args.publisher.strip().lower()
+    if target_publisher:
+        if target_publisher == 'root' or not GITHUB_USER_RE.fullmatch(target_publisher):
+            parser.error('--publisher 必须是有效的非 root GitHub 登录名')
+    owner = 'root' if args.market_owned else (target_publisher or login)
+    foreign_update = publishing and not args.market_owned and owner != login
     if owner == 'root' and (not args.market_owned or run(
             'gh', 'api', 'repos/' + args.market, '--jq', '.permissions.admin') != 'true'):
         parser.error('root 仅供仓库管理员使用，请检查权限及 --market-owned')
@@ -70,6 +80,8 @@ def main():
         dest = market / 'plugins' / owner / name
         if dest.parent.is_symlink() or dest.is_symlink():
             parser.error('市场目录无效')
+        if foreign_update and not dest.exists():
+            parser.error(f'不允许代为在他人名下新建插件：{name}@{owner}')
         if dest.exists():
             if Version(json.loads((dest / 'plugin.json').read_text())['version']) >= version:
                 parser.error('发布版本必须高于当前版本')
@@ -79,6 +91,8 @@ def main():
         run('git', 'switch', '-c', branch, cwd=market)
         run('git', 'add', '-f', '--', str(dest), cwd=market)
         title = f'{name}@{owner} v{version}'
+        body = (f'{title}\n\n跨作者协作更新，请 @{owner} 审查后提交 Approve 确认。'
+                if foreign_update else title)
         run('git', 'commit', '-m', title, cwd=market)
         remote = 'origin'
         if not args.market_owned and args.market.split('/')[0].lower() != login:
@@ -87,7 +101,7 @@ def main():
         run('git', '-c', 'credential.https://github.com.helper=!gh auth git-credential',
             'push', remote, branch, cwd=market)
         print(run('gh', 'pr', 'create', '--repo', args.market, '--base', 'main', '--head',
-                  branch if remote == 'origin' else f'{login}:{branch}', '--title', title, '--body', title, cwd=market))
+                  branch if remote == 'origin' else f'{login}:{branch}', '--title', title, '--body', body, cwd=market))
 
 
 if __name__ == '__main__':

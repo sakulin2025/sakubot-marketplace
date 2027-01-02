@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 
 from packaging.version import Version
+from author_approval import load_json_items, resolve_approved_owners
 from validate_submission import icon_style, inspect_package, _scan_package_tree, REPO_SLUG_RE
 
 
@@ -69,33 +70,52 @@ def source_hash(package, files):
     return digest.hexdigest()
 
 
-def check_pr(root, base, actor, *, admin=False):
+def check_pr(root, base, actor, *, admin=False, approved_owners=()):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
-    paths = git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD').decode().strip('\0').split('\0')
-    allowed = {actor.lower()} - {'root'}
+    raw_paths = git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD').decode().strip('\0')
+    paths = [p for p in raw_paths.split('\0') if p]
+    if not paths:
+        return
+    own = {actor.lower()} - {'root'}
     if admin:
-        allowed.add('root')
+        own.add('root')
+    approved = {owner.lower() for owner in approved_owners if owner} - {'root'} - own
+    allowed = own | approved
     changes = set()
+    missing_owners = set()
     for path in paths:
         parts = path.split('/')
-        if len(parts) < 4 or parts[0] != 'plugins' or parts[1] not in allowed:
-            raise ValueError(f'只能修改自己的插件目录：{path!r}')
+        if len(parts) < 4 or parts[0] != 'plugins':
+            raise ValueError(f'只能修改 plugins/<发布者>/<插件ID>/ 目录下的文件：{path!r}')
+        publisher = parts[1]
+        if publisher not in allowed:
+            if publisher == 'root':
+                raise ValueError(f'仅仓库管理员可修改 plugins/root 目录：{path!r}')
+            missing_owners.add(publisher)
         changes.add('/'.join(parts[:3]))
+    if missing_owners:
+        mentions = ', '.join(f'@{owner}' for owner in sorted(missing_owners))
+        raise ValueError(f'修改他人名下插件需先由作者对当前最新提交 Approve 确认：{mentions}')
     for path in sorted(changes):
         package = root / path
         publisher = package.parent.name
+        is_foreign = publisher not in own
         if not package.exists() and not package.is_symlink():
+            if is_foreign:
+                raise ValueError(f'不允许代为下架他人插件：{path}')
             print('下架', path)
             continue
         if (root / 'plugins').is_symlink():
             raise ValueError('插件根目录不能为符号链接')
+        previous = git('ls-tree', base, '--', path + '/plugin.json')
+        if is_foreign and not previous:
+            raise ValueError(f'不允许代为在他人名下新建插件：{path}')
         meta = inspect_package(package, publisher, package.name)
         Version(meta['version'])
         if meta['page_mode'] == 'sdk':
             with tempfile.TemporaryDirectory() as tmp:
                 compile_page(package / 'web', Path(tmp) / 'dist')
-        previous = git('ls-tree', base, '--', path + '/plugin.json')
         if previous:
             old = json.loads(git('show', f'{base}:{path}/plugin.json'))
             if Version(meta['version']) <= Version(old['version']):
@@ -105,6 +125,8 @@ def check_pr(root, base, actor, *, admin=False):
         if summary:
             with open(summary, 'a', encoding='utf-8') as report:
                 report.write(f"### {package.name}@{publisher} · {meta['version']}\n")
+                if is_foreign:
+                    report.write(f"跨作者更新：已由 `@{publisher}` 确认\n\n")
                 report.write(f"页面模式：{meta['page_mode']}\n\n")
                 report.write(f"自定义图标：{'有' if meta.get('icon_data') else '无'}\n\n")
                 report.write('Python 依赖：' + ', '.join(meta['dependencies']) + '\n')
@@ -187,10 +209,19 @@ if __name__ == '__main__':
     parser.add_argument('--base')
     parser.add_argument('--actor')
     parser.add_argument('--admin', action='store_true')
+    parser.add_argument('--head-sha', default='')
+    parser.add_argument('--reviews-file', type=Path)
+    parser.add_argument('--approved-owner', action='append', default=[])
     parser.add_argument('--rebuild', action='store_true')
     parser.add_argument('--output', type=Path, default=Path('dist'))
     args = parser.parse_args()
     if args.base:
-        check_pr(Path.cwd(), args.base, args.actor, admin=args.admin)
+        approved = set(args.approved_owner)
+        if args.reviews_file:
+            head_sha = args.head_sha.strip() or subprocess.check_output(
+                ['git', 'rev-parse', 'HEAD'], cwd=Path.cwd(), text=True
+            ).strip()
+            approved |= resolve_approved_owners(load_json_items(args.reviews_file), head_sha)
+        check_pr(Path.cwd(), args.base, args.actor, admin=args.admin, approved_owners=approved)
     else:
         build(Path.cwd(), args.output, args.rebuild)

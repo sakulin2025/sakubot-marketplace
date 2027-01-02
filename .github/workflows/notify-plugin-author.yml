@@ -1,0 +1,104 @@
+name: Notify plugin author for approval
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths: ['plugins/**']
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+concurrency:
+  group: notify-plugin-author-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.event.pull_request.state == 'open'
+    runs-on: ubuntu-24.04
+    steps:
+      # Security: always checkout the trusted default branch, never the PR head code.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Evaluate cross-author changes and notify owners
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          ACTOR: ${{ github.event.pull_request.user.login }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" > "$RUNNER_TEMP/files.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" > "$RUNNER_TEMP/reviews.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" > "$RUNNER_TEMP/comments.json"
+          python scripts/author_approval.py plan \
+            --files-file "$RUNNER_TEMP/files.json" \
+            --reviews-file "$RUNNER_TEMP/reviews.json" \
+            --actor "$ACTOR" \
+            --head-sha "$HEAD_SHA" \
+            --output "$RUNNER_TEMP/plan.json"
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          import sys
+
+          sys.path.insert(0, str(Path('scripts').resolve()))
+          from author_approval import load_json_items
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          pr_number = os.environ['PR_NUMBER']
+          tmp = Path(os.environ['RUNNER_TEMP'])
+          plan = json.loads((tmp / 'plan.json').read_text(encoding='utf-8'))
+          comments = load_json_items(tmp / 'comments.json')
+          marker = plan['marker']
+          label = plan['label']
+
+          existing = None
+          for comment in comments:
+              if marker in str(comment.get('body') or ''):
+                  existing = comment
+
+          def gh_api(method, endpoint, *, payload=None, check=True):
+              cmd = ['gh', 'api', '-X', method, endpoint]
+              raw_input = None
+              if payload is not None:
+                  cmd.extend(['--input', '-'])
+                  raw_input = json.dumps(payload, ensure_ascii=False)
+              return subprocess.run(cmd, input=raw_input, text=True, check=check)
+
+          if not plan['has_foreign']:
+              if existing is not None:
+                  gh_api('DELETE', f'repos/{repo}/issues/{pr_number}/labels/{label}', check=False)
+              raise SystemExit(0)
+
+          body = plan['comment']
+          if existing is None:
+              res = gh_api('POST', f'repos/{repo}/issues/{pr_number}/comments', payload={'body': body}, check=False)
+          elif str(existing.get('body') or '').strip() != body.strip():
+              res = gh_api('PATCH', f"repos/{repo}/issues/comments/{existing['id']}", payload={'body': body}, check=False)
+          else:
+              res = None
+          if res is not None and res.returncode != 0:
+              print('::notice::Skipping PR comment update due to token permissions on this event.')
+
+          if plan['all_approved']:
+              gh_api('DELETE', f'repos/{repo}/issues/{pr_number}/labels/{label}', check=False)
+          else:
+              gh_api(
+                  'POST',
+                  f'repos/{repo}/labels',
+                  payload={
+                      'name': label,
+                      'color': 'd97706',
+                      'description': 'Waiting for plugin owner approval on the latest PR commit',
+                  },
+                  check=False,
+              )
+              gh_api('POST', f'repos/{repo}/issues/{pr_number}/labels', payload={'labels': [label]}, check=False)
+          PY
